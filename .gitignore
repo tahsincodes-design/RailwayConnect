@@ -1,0 +1,130 @@
+# =============================================================================
+# RailConnect .gitignore
+# Commit lockfiles. Never commit secrets, dependencies, or generated output.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Dependencies
+# -----------------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.js
+.yarn/
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# -----------------------------------------------------------------------------
+# Environment files and secrets
+# -----------------------------------------------------------------------------
+# Keep .env.example with empty placeholders. Never commit real values.
+.env
+.env.*
+!.env.example
+.envrc
+.direnv/
+secrets/
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+.npmrc
+!.npmrc.example
+
+# -----------------------------------------------------------------------------
+# Build output and generated artifacts
+# -----------------------------------------------------------------------------
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+*.tsbuildinfo
+*.map
+
+# Prisma generated client output, if a custom output path is configured
+prisma/generated/
+src/generated/
+
+# -----------------------------------------------------------------------------
+# Test output and coverage
+# -----------------------------------------------------------------------------
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.lcov
+
+# -----------------------------------------------------------------------------
+# Logs and local runtime files
+# -----------------------------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+*.pid
+*.pid.lock
+*.seed
+
+# -----------------------------------------------------------------------------
+# Local databases and dumps
+# -----------------------------------------------------------------------------
+# Development databases must never be committed.
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# -----------------------------------------------------------------------------
+# Caches
+# -----------------------------------------------------------------------------
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.local
+
+# -----------------------------------------------------------------------------
+# Editors and IDEs
+# -----------------------------------------------------------------------------
+.vscode/
+.idea/
+.history/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# -----------------------------------------------------------------------------
+# Operating system files
+# -----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# -----------------------------------------------------------------------------
+# Temporary files
+# -----------------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
