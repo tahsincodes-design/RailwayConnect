@@ -4,9 +4,10 @@ This directory is the source of truth for RailConnect's requirements,
 architecture, business rules, security, testing, and delivery plan.
 
 - **Project:** RailConnect (working title)
-- **Status:** Requirements baseline approved; pending decisions are marked `OQ-###`
+- **Status:** Pre-code engineering complete; awaiting owner decisions
 - **Last updated:** 2026-12-06
-- **Current milestone:** M02 — Requirements documentation baseline
+- **Current milestone:** Pre-code engineering (documentation only)
+- **Next milestone:** M02 — Monorepo scaffold, tooling, and CI baseline (not started)
 - **Repository state:** Documentation only; no application code, dependencies, or database
 
 > RailConnect is an independent educational and portfolio project. It is not
@@ -26,6 +27,9 @@ New contributors and AI agents should read:
 5. [`03-user-roles-and-permissions.md`](03-user-roles-and-permissions.md) — authorization model.
 6. [`04-use-cases-and-user-stories.md`](04-use-cases-and-user-stories.md) — behaviour and stories.
 7. [`05-mvp-scope.md`](05-mvp-scope.md) — delivery scope and priorities.
+8. [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md) — what is ready and what is not.
+
+Then read the design area relevant to the task.
 
 When documents conflict, follow the precedence rules in `AGENTS.md` and raise
 the conflict instead of guessing.
@@ -40,6 +44,7 @@ the conflict instead of guessing.
 | Draft | Being written; not authoritative |
 | In review | Ready for review; changes expected |
 | Approved | Authoritative for its scope |
+| Proposed | Recommended, awaiting an owner decision |
 | Superseded | Replaced by a newer document or ADR |
 
 Only **Approved** documents are authoritative. Draft and in-review content may
@@ -47,19 +52,50 @@ change. Requirements marked `OQ-###` are pending decisions, not approved policy.
 
 ---
 
-## 3. Current documentation set
+## 3. Documentation set
 
-| Document | Purpose | Status |
-| --- | --- | --- |
-| [`01-project-overview.md`](01-project-overview.md) | Background, vision, objectives, scope, stakeholders, users, personas, success metrics, glossary | Approved |
-| [`02-software-requirements-specification.md`](02-software-requirements-specification.md) | Functional and non-functional requirements, business rules, domain requirements, acceptance criteria, traceability, risks, open questions | Approved baseline |
-| [`03-user-roles-and-permissions.md`](03-user-roles-and-permissions.md) | Roles, permission matrix, ownership, privileged provisioning, audit, authorization criteria | Approved |
-| [`04-use-cases-and-user-stories.md`](04-use-cases-and-user-stories.md) | Actors, use cases, user stories, acceptance criteria, traceability | Approved |
-| [`05-mvp-scope.md`](05-mvp-scope.md) | MVP definition, MoSCoW, release slices, exclusions, exit criteria, future opportunities, pending decisions | Approved baseline |
-| [`PROGRESS.md`](PROGRESS.md) | Milestone record: completed scope, requirement counts, files, actual test results, limitations, pending issues, next milestone | Approved |
-| [`README.md`](README.md) | Documentation index and conventions | Approved |
+| # | Document | Purpose | Status |
+| --- | --- | --- | --- |
+| 01 | [`01-project-overview.md`](01-project-overview.md) | Background, vision, objectives, scope, stakeholders, personas, success metrics, glossary | Approved |
+| 02 | [`02-software-requirements-specification.md`](02-software-requirements-specification.md) | Functional and non-functional requirements, business rules, acceptance criteria, traceability, risks, open questions | Approved baseline |
+| 03 | [`03-user-roles-and-permissions.md`](03-user-roles-and-permissions.md) | Roles, permission matrix, ownership, privileged provisioning, audit | Approved |
+| 04 | [`04-use-cases-and-user-stories.md`](04-use-cases-and-user-stories.md) | Actors, use cases, user stories, acceptance criteria | Approved |
+| 05 | [`05-mvp-scope.md`](05-mvp-scope.md) | MVP definition, MoSCoW, release slices, exclusions, exit criteria | Approved baseline |
+| 06 | [`06-discovery/README.md`](06-discovery/README.md) | Vision, feasibility, constraints, risk register, limited competitor analysis | Approved |
+| 07 | [`07-architecture/HLD.md`](07-architecture/HLD.md) | High-level architecture, C4 views, module boundaries, failure boundaries | Approved |
+| 07 | [`07-architecture/LLD.md`](07-architecture/LLD.md) | Per-module design: responsibilities, interfaces, services, errors, edge cases | Approved |
+| 07 | [`07-architecture/adr/README.md`](07-architecture/adr/README.md) | ADR index and process | Approved |
+| 08 | [`08-diagrams/README.md`](08-diagrams/README.md) | Diagram gallery, ID scheme, and traceability | Approved |
+| 09 | [`09-database/README.md`](09-database/README.md) | ERD, constraints, indexes, transaction boundaries, migrations | Approved |
+| 09 | [`09-database/seat-inventory.md`](09-database/seat-inventory.md) | Segment-safe allocation design with worked examples | Approved |
+| 09 | [`09-database/data-dictionary.md`](09-database/data-dictionary.md) | Every table, column, type, default, key, and rule | Approved |
+| 10 | [`10-api/README.md`](10-api/README.md) | Endpoint catalogue, error contract, idempotency, rate limits | Approved |
+| 10 | [`10-api/openapi.yaml`](10-api/openapi.yaml) | Machine-readable OpenAPI 3.1 contract | Approved (unvalidated) |
+| 11 | [`11-algorithms/README.md`](11-algorithms/README.md) | Sixteen algorithms with pseudocode, complexity, and failure modes | Approved |
+| 12 | [`12-ui-ux/README.md`](12-ui-ux/README.md) | Design system, IA, sitemap, components, states, accessibility | Approved (structure) / Proposed (visual) |
+| 12 | [`12-ui-ux/wireframes.md`](12-ui-ux/wireframes.md) | Low-fidelity layout specification for 23 screens | Approved |
+| 12 | [`12-ui-ux/page-api-map.md`](12-ui-ux/page-api-map.md) | Page → API call map with triggers and error behaviour | Approved |
+| 13 | [`13-security/README.md`](13-security/README.md) | Security architecture and controls | Approved |
+| 13 | [`13-security/threat-model.md`](13-security/threat-model.md) | STRIDE threat model and attack trees | Approved |
+| 13 | [`13-security/checklist.md`](13-security/checklist.md) | Security verification checklist | Approved (not executed) |
+| 14 | [`14-testing/README.md`](14-testing/README.md) | Test strategy, levels, environments, CI gates | Approved |
+| 14 | [`14-testing/test-cases.md`](14-testing/test-cases.md) | 178 test cases | Approved (not executed) |
+| 14 | [`14-testing/rtm.md`](14-testing/rtm.md) | Requirements traceability matrix | Approved |
+| 15 | [`15-infrastructure/README.md`](15-infrastructure/README.md) | Environments, topology, CI/CD, backup, rollback, runbook | Approved (design) |
+| 16 | [`16-project-management/README.md`](16-project-management/README.md) | Milestones, gates, Definition of Ready/Done | Approved (process) |
+| 16 | [`16-project-management/backlog.md`](16-project-management/backlog.md) | Epics and tasks, dependency ordered | Proposed |
+| 17 | [`17-pre-code-review/gap-analysis.md`](17-pre-code-review/gap-analysis.md) | Audit of the documentation baseline and defects found | Approved |
+| 17 | [`17-pre-code-review/decision-register.md`](17-pre-code-review/decision-register.md) | `OQ-001`–`OQ-031` with recommendations and blocking milestones | Approved |
+| 17 | [`17-pre-code-review/pre-code-checklist.md`](17-pre-code-review/pre-code-checklist.md) | 97-item readiness gate | Approved |
+| 17 | [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md) | Readiness assessment and verdict | Final |
+| — | [`PROGRESS.md`](PROGRESS.md) | Milestone record | Approved |
+| — | [`README.md`](README.md) | This index | Approved |
 
-### 3.1 Requirement counts in the current baseline
+---
+
+## 4. Baseline counts
+
+### 4.1 Requirements
 
 | Type | Count |
 | --- | --- |
@@ -70,104 +106,108 @@ change. Requirements marked `OQ-###` are pending decisions, not approved policy.
 | User stories (`US-*`) | 15 |
 | Authorization acceptance criteria (`AC-AUTHZ-*`) | 15 |
 | Release acceptance criteria (`AC-MVP-*`) | 15 |
+| Open questions (`OQ-*`) | 31 |
+| Assumptions (`ASM-*`) | 15 |
+| Dependencies (`DEP-*`) | 10 |
+| Risks (`RISK-*`) | 18 |
 
-Requirement-level acceptance criteria are attached to each functional
-requirement. The counts above are the baseline counts and should be updated when
-requirements are added or retired.
+### 4.2 Design artifacts
+
+| Artifact | Count |
+| --- | --- |
+| Architecture Decision Records | 12 |
+| Numbered diagrams (`D-*`) | 73 |
+| Diagram blocks (Mermaid + PlantUML) | 87 |
+| API operations | 47 |
+| API paths | 43 |
+| Application database tables | 24 |
+| Algorithms specified | 16 |
+| Screens with wireframe specifications | 23 |
+| Frontend routes | 30 |
+| Threats identified | 46 |
+| Security checks | 81 |
+| Test cases | 178 |
+| Backlog tasks | 103 |
+
+Counts are structural: they were produced by counting entries in the documents,
+not estimated. Update them when the documents change.
 
 ---
 
-## 4. Planned documentation structure
+## 5. Actual structure
 
 ```text
 docs/
-├─ README.md                                  # This index
-├─ 01-project-overview.md                     # Created
-├─ 02-software-requirements-specification.md  # Created
-├─ 03-user-roles-and-permissions.md           # Created
-├─ 04-use-cases-and-user-stories.md           # Created
-├─ 05-mvp-scope.md                            # Created
-├─ 06-business-rules.md                       # Planned; initial rules in SRS §5
-├─ 07-architecture.md                         # Planned
-├─ 08-database-design.md                      # Planned
-├─ 09-api-specification.md                    # Planned
-├─ 10-user-flows.md                           # Planned
-├─ 11-design-system.md                        # Planned
-├─ 12-security-plan.md                        # Planned
-├─ 13-testing-plan.md                         # Planned
-├─ 14-roadmap.md                              # Planned
-├─ 15-deployment-plan.md                      # Planned
-├─ PROGRESS.md                                # Created; milestone records
-├─ adr/
-│  ├─ README.md                               # Planned
-│  └─ NNNN-short-title.md                     # Numbered, immutable decision records
-└─ diagrams/                                  # Optional Mermaid sources or exports
+├─ README.md                     # This index
+├─ PROGRESS.md                   # Milestone record
+├─ 01-project-overview.md
+├─ 02-software-requirements-specification.md
+├─ 03-user-roles-and-permissions.md
+├─ 04-use-cases-and-user-stories.md
+├─ 05-mvp-scope.md
+├─ 06-discovery/
+│  └─ README.md
+├─ 07-architecture/
+│  ├─ HLD.md
+│  ├─ LLD.md
+│  └─ adr/
+│     ├─ README.md
+│     └─ ADR-0001…ADR-0012.md
+├─ 08-diagrams/
+│  ├─ README.md
+│  ├─ architecture/README.md
+│  ├─ uml/README.md
+│  ├─ data-flow/README.md
+│  ├─ flowcharts/README.md
+│  ├─ sequence/README.md
+│  ├─ state-machines/README.md
+│  └─ deployment/README.md
+├─ 09-database/
+│  ├─ README.md
+│  ├─ seat-inventory.md
+│  └─ data-dictionary.md
+├─ 10-api/
+│  ├─ README.md
+│  └─ openapi.yaml
+├─ 11-algorithms/
+│  └─ README.md
+├─ 12-ui-ux/
+│  ├─ README.md
+│  ├─ wireframes.md
+│  └─ page-api-map.md
+├─ 13-security/
+│  ├─ README.md
+│  ├─ threat-model.md
+│  └─ checklist.md
+├─ 14-testing/
+│  ├─ README.md
+│  ├─ test-cases.md
+│  └─ rtm.md
+├─ 15-infrastructure/
+│  └─ README.md
+├─ 16-project-management/
+│  ├─ README.md
+│  └─ backlog.md
+└─ 17-pre-code-review/
+   ├─ gap-analysis.md
+   ├─ decision-register.md
+   ├─ pre-code-checklist.md
+   └─ readiness-report.md
 ```
 
-### 4.1 Numbering decision
+### 5.1 Numbering decision
 
-The original index used `02-srs.md` and `03-business-rules.md`. The approved
-requirements set uses the filenames above. The remaining planned documents have
-been renumbered to avoid collisions. The business rules currently live in
-[`02-software-requirements-specification.md`](02-software-requirements-specification.md#5-business-rules);
-a dedicated `06-business-rules.md` may be split out later without changing rule
-IDs. See `OQ-021`.
+The original index planned flat files `06-business-rules.md` through
+`15-deployment-plan.md`. The delivered structure uses numbered **directories**
+for the larger areas, because several areas need more than one document and a
+flat file would have forced unrelated content together.
 
-### 4.2 Document responsibilities
+- Existing files `01`–`05` keep their names and are not moved.
+- `PROGRESS.md` and `README.md` stay at the root of `docs/`.
+- Business rules remain in SRS §5; a dedicated `06-business-rules/` is proposed
+  but not created (`OQ-021`, `C-2`).
 
-| Document | Answers | Primary consumers |
-| --- | --- | --- |
-| Project overview | What are we building, for whom, and why? | Everyone |
-| SRS | What must the system do, and how well? | Product, engineering, testing |
-| Roles and permissions | Who may do what, and under which ownership rules? | Backend, frontend, testing, security |
-| Use cases and user stories | How do users achieve their goals? | Product, frontend, testing |
-| MVP scope | What is in the first release, and in what order? | Everyone |
-| Business rules (future) | What is always true in the domain? | Engineering, testing |
-| Architecture (future) | How is the system structured and why? | Engineering, reviewers |
-| Database design (future) | What data exists, with which constraints? | Backend, database, testing |
-| API specification (future) | What is the contract between web and API? | Frontend, backend, testing |
-| Design system (future) | What are the visual and interaction standards? | Frontend, design |
-| Security plan (future) | What are the threats and controls? | Engineering, reviewers |
-| Testing plan (future) | How is correctness verified? | Engineering, testing |
-| Roadmap (future) | In what order is work delivered? | Everyone |
-| Deployment plan (future) | How does it run in each environment? | Engineering, operations |
-| Progress (future) | What is done, blocked, or decided? | Everyone |
-| ADRs | Why was a significant decision made? | Engineering, future maintainers |
-
----
-
-## 5. Current state
-
-Milestone 02 created the requirements baseline:
-
-| Item | State |
-| --- | --- |
-| Project overview | Created |
-| Software requirements specification | Created |
-| Roles and permissions | Created |
-| Use cases and user stories | Created |
-| MVP scope | Created |
-| Documentation index | Updated |
-| Application code | None |
-| Dependencies | None installed |
-| Database | None created |
-| Next.js / Express / Prisma | Not initialized |
-
-### 5.1 Milestone 01 completion
-
-- Project instructions established.
-- Documentation structure established.
-- Secret and artifact exclusions established.
-- No features implemented.
-
-### 5.2 Milestone 02 completion
-
-- Requirements baseline documented.
-- Functional and non-functional requirements assigned stable identifiers.
-- Role-based permission matrix and ownership rules documented.
-- Use cases, user stories, and acceptance criteria documented.
-- MVP scope, exclusions, and pending decisions documented.
-- No application code, dependencies, or database created.
+This is recorded as `OQ-021` rather than decided unilaterally.
 
 ---
 
@@ -176,86 +216,116 @@ Milestone 02 created the requirements baseline:
 ### 6.1 File naming
 
 - Use lowercase `kebab-case`.
-- Prefix top-level documents with a two-digit number to preserve reading order.
-- ADRs use `NNNN-short-title.md`, for example `0003-seat-overlap-constraint.md`.
+- Prefix top-level areas with a two-digit number to preserve reading order.
+- ADRs use `ADR-NNNN-short-title.md`.
 - Do not rename a published document without updating every link.
 
 ### 6.2 Required header
 
-Every substantive document should start with:
-
 ```markdown
 # Title
 
-- **Status:** Draft | In review | Approved | Superseded
+- **Status:** Draft | In review | Approved | Proposed | Superseded
 - **Last updated:** YYYY-MM-DD
-- **Owner:** role or person
+- **Phase:** the producing phase, when applicable
 - **Related:** links to rules, ADRs, or documents
 ```
 
 ### 6.3 Stable identifiers
 
-- Functional requirements: `FR-<AREA>-###`.
-- Non-functional requirements: `NFR-<AREA>-###`.
-- Business rules: `BR-<AREA>-###`.
-- Use cases: `UC-###`.
-- User stories: `US-<AREA>-###`.
-- Acceptance criteria: `AC-<AREA>-###a` (for example `AC-BOOKING-001a`).
-- Pending decisions: `OQ-###`.
-- Assumptions: `ASM-###`.
-- Dependencies: `DEP-###`.
-- Risks: `RISK-###`.
-- Architecture decisions: `ADR-####`.
+| Kind | Pattern | Example |
+| --- | --- | --- |
+| Functional requirement | `FR-<AREA>-###` | `FR-BOOKING-001` |
+| Non-functional requirement | `NFR-<AREA>-###` | `NFR-SECURITY-004` |
+| Business rule | `BR-<AREA>-###` | `BR-RESERVATION-004` |
+| Use case | `UC-###` | `UC-003` |
+| User story | `US-<AREA>-###` | `US-BOOKING-001` |
+| Acceptance criterion | `AC-<AREA>-###a` | `AC-BOOKING-001a` |
+| Open question | `OQ-###` | `OQ-024` |
+| Assumption | `ASM-###` | `ASM-004` |
+| Dependency | `DEP-###` | `DEP-002` |
+| Risk | `RISK-###` | `RISK-015` |
+| Architecture decision | `ADR-####` | `ADR-0009` |
+| Architecture constraint | `AC-###` | `AC-004` |
+| Diagram | `D-<GROUP>-##` | `D-SEQ-06` |
+| Test case | `TC-<AREA>-###` | `TC-INV-003` |
+| Backlog task | `T-<milestone><seq>` | `T-0703` |
 
-Identifiers are never reused. If a requirement is removed, mark it retired and
-explain why.
+Identifiers are never reused. A removed requirement is marked retired with a
+reason.
 
 ### 6.4 Single source of truth
 
-- Functional and non-functional requirements are defined in
-  `02-software-requirements-specification.md`.
-- Role permissions and ownership are defined in
-  `03-user-roles-and-permissions.md`.
-- Use cases and user stories are defined in `04-use-cases-and-user-stories.md`.
-- MVP prioritisation is defined in `05-mvp-scope.md`.
-- Business rules currently live in SRS §5; a future `06-business-rules.md` may
-  become their dedicated home without changing IDs.
-- Architectural decisions will be recorded in ADRs.
-- Other documents link to these sources instead of copying them.
+| Content | Canonical home |
+| --- | --- |
+| Functional and non-functional requirements | `02-software-requirements-specification.md` |
+| Business rules | SRS §5 (a dedicated document is pending) |
+| Role permissions and ownership | `03-user-roles-and-permissions.md` |
+| Use cases and user stories | `04-use-cases-and-user-stories.md` |
+| MVP prioritisation | `05-mvp-scope.md` |
+| Architecture | `07-architecture/` |
+| Diagrams | `08-diagrams/` (with C4 views in `HLD.md`) |
+| Data model | `09-database/` |
+| API contract | `10-api/openapi.yaml` (prose in `10-api/README.md`) |
+| Algorithms | `11-algorithms/README.md` |
+| UI structure | `12-ui-ux/` |
+| Security | `13-security/` |
+| Tests and traceability | `14-testing/` |
+| Infrastructure | `15-infrastructure/README.md` |
+| Roadmap and backlog | `16-project-management/` |
+| Decisions | `17-pre-code-review/decision-register.md` and the ADRs |
+
+Other documents link to these sources instead of copying them.
 
 ### 6.5 Diagrams
 
-- Prefer Mermaid in Markdown so diagrams are reviewable in pull requests.
-- Keep diagrams small and focused.
-- Name diagrams and describe their assumptions.
-- Update diagrams when behaviour changes.
+- Prefer Mermaid in Markdown so diagrams are reviewable in a pull request.
+- PlantUML only where Mermaid has no equivalent type.
+- Every diagram has an ID, a title, a purpose, an explanation, requirement
+  traces, and failure paths where relevant.
+- Update a diagram when the behaviour it shows changes.
 
 ### 6.6 ADR process
 
-Each ADR contains:
-
-1. Title and status.
-2. Date.
-3. Context.
-4. Decision.
-5. Consequences (positive, negative, risks).
-6. Alternatives considered.
-7. Links to related rules and documents.
-
-ADRs are immutable once accepted. To change a decision, create a new ADR that
-supersedes the old one. Never rewrite an accepted ADR's decision.
+Each ADR contains status, date, context, decision, alternatives, consequences,
+and trade-offs. ADRs are immutable once accepted; supersede rather than rewrite.
 
 ### 6.7 Accuracy
 
 - Do not describe planned behaviour as implemented.
 - Do not include real secrets, credentials, or passenger data.
 - Do not include unverified package versions.
+- Do not claim a test, render, or validation that was not actually run.
 - Mark assumptions and pending decisions explicitly.
-- Update the last-updated date when content changes materially.
 
 ---
 
-## 7. Documentation workflow
+## 7. Known conflicts and how they are handled
+
+| Conflict | Handling | Reference |
+| --- | --- | --- |
+| `AGENTS.md` defines `BR-001`–`BR-022` and `SEC-001`–`SEC-026`; the SRS uses `BR-<AREA>-###` and `NFR-SECURITY-###` | Both namespaces are documented; no silent rewrite. A mapping is recommended | `C-2`, `OQ-023` |
+| `AGENTS.md` §18 calls M02 the scaffold milestone; the requirements baseline is also labelled M02 | Recorded, not rewritten | `OQ-022` |
+| `AGENTS.md` §8 points to `docs/03-business-rules.md`, which does not exist | The SRS is the current home; the pointer needs correcting | `C-2`, `OQ-023` |
+| The original index planned flat `06`–`15` files; numbered directories are used | Documented in §5.1 | `OQ-021` |
+
+These are owner decisions, not engineering choices. They are listed in
+[`17-pre-code-review/decision-register.md`](17-pre-code-review/decision-register.md).
+
+---
+
+## 8. Open decisions
+
+`OQ-001`–`OQ-031` are catalogued with importance, recommendation, alternatives,
+and blocking milestone. The three critical entries are `OQ-023`, `OQ-024`, and
+`OQ-025`.
+
+Readiness status and the exact blocking items:
+[`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md).
+
+---
+
+## 9. Documentation workflow
 
 For each milestone:
 
@@ -271,45 +341,10 @@ while its documents contradict the code.
 
 ---
 
-## 8. Known documentation conflicts
-
-| Conflict | Current handling | Decision |
-| --- | --- | --- |
-| `AGENTS.md` roadmap calls M02 a scaffold milestone; this requirements baseline is also called M02 | Recorded as `OQ-022`; no silent roadmap rewrite | Reconcile the roadmap in the next planning update |
-| `AGENTS.md` and the original index planned `03-business-rules.md`; the approved set uses `03-user-roles-and-permissions.md` | Business rules are in SRS §5; `06-business-rules.md` is planned | Confirm numbering in `OQ-021` |
-| The original index used `02-srs.md`; the approved set uses `02-software-requirements-specification.md` | New filename adopted and linked | Confirm in `OQ-021` |
-
-These conflicts do not block implementation of the documentation baseline, but
-they must be resolved before the roadmap and documentation index are treated as
-final.
-
----
-
-## 9. Open documentation decisions
-
-- Final product name and visual identity.
-- Whether documentation uses a static site generator or plain Markdown.
-- OpenAPI source of truth: hand-written YAML versus generated from code.
-- English-only versus English and Bengali localisation.
-- Diagram export policy.
-- Documentation ownership and review cadence.
-- Data retention and account deletion policy.
-- Whether to split business rules into `06-business-rules.md`.
-- How to reconcile milestone numbering with `AGENTS.md`.
-
-See `OQ-001`–`OQ-022` in
-[`02-software-requirements-specification.md`](02-software-requirements-specification.md#114-open-questions-and-recommended-defaults)
-for product and implementation decisions.
-
----
-
 ## 10. Related files
 
 - [`../AGENTS.md`](../AGENTS.md) — engineering rules and agent workflow
 - [`../.gitignore`](../.gitignore) — ignored secrets, dependencies, and artifacts
 - [`../.env.example`](../.env.example) — empty environment variable template
-- [`01-project-overview.md`](01-project-overview.md)
-- [`02-software-requirements-specification.md`](02-software-requirements-specification.md)
-- [`03-user-roles-and-permissions.md`](03-user-roles-and-permissions.md)
-- [`04-use-cases-and-user-stories.md`](04-use-cases-and-user-stories.md)
-- [`05-mvp-scope.md`](05-mvp-scope.md)
+- [`PROGRESS.md`](PROGRESS.md) — milestone record
+- [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md) — current readiness

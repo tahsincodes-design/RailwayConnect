@@ -3,7 +3,8 @@
 - **Status:** Approved
 - **Last updated:** 2026-12-06
 - **Owner:** Project owner
-- **Related:** [`README.md`](README.md), [`01-project-overview.md`](01-project-overview.md), [`02-software-requirements-specification.md`](02-software-requirements-specification.md), [`03-user-roles-and-permissions.md`](03-user-roles-and-permissions.md), [`04-use-cases-and-user-stories.md`](04-use-cases-and-user-stories.md), [`05-mvp-scope.md`](05-mvp-scope.md)
+- **Latest milestone:** Pre-code engineering (documentation only) — see §9
+- **Related:** [`README.md`](README.md), [`01-project-overview.md`](01-project-overview.md), [`02-software-requirements-specification.md`](02-software-requirements-specification.md), [`03-user-roles-and-permissions.md`](03-user-roles-and-permissions.md), [`04-use-cases-and-user-stories.md`](04-use-cases-and-user-stories.md), [`05-mvp-scope.md`](05-mvp-scope.md), [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md)
 
 > RailConnect is a simulated railway booking product. No real tickets, payments,
 > passenger data, or railway integrations are involved. This document records
@@ -11,7 +12,7 @@
 
 ---
 
-## 1. Completed milestone
+## 1. Milestone record — requirements documentation baseline (earlier, preserved)
 
 | Field | Value |
 | --- | --- |
@@ -259,3 +260,96 @@ working tree:
 ```
 
 Suggested commit message is recorded in the task report, not committed here.
+
+---
+
+## 9. Milestone record — pre-code engineering (documentation only)
+
+| Field | Value |
+| --- | --- |
+| **Milestone** | Pre-code engineering: architecture, design, and readiness (documentation only) |
+| **Scope** | Documentation. No application code, dependency, database, migration, or deployment |
+| **Started** | 2026-12-06 |
+| **Completed (documentation scope)** | 2026-12-06 |
+| **Application code** | None |
+| **Dependencies installed** | None |
+| **Database** | None |
+| **Tests executed** | None — no runner exists |
+| **Verdict** | **CONDITIONALLY READY** ([`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md)) |
+
+### 9.1 What this milestone added
+
+| Area | Delivered | Document |
+| --- | --- | --- |
+| Discovery | Vision, `BO-001`–`BO-006`, feasibility, `CON-001`–`CON-008`, `RISK-001`–`RISK-018` | [`06-discovery/README.md`](06-discovery/README.md) |
+| High-level design | 21 sections, C4 views, module boundaries, failure boundaries, `AC-001`–`AC-010` | [`07-architecture/HLD.md`](07-architecture/HLD.md) |
+| Low-level design | 19 module sections plus common contract and cross-cutting concerns | [`07-architecture/LLD.md`](07-architecture/LLD.md) |
+| Decisions | 12 ADRs (7 accepted, 5 proposed) | [`07-architecture/adr/`](07-architecture/adr/README.md) |
+| Diagrams | 73 numbered diagrams in 87 Mermaid/PlantUML blocks | [`08-diagrams/README.md`](08-diagrams/README.md) |
+| Database | ERD, constraints, indexes, segment-safe inventory, 24 application tables | [`09-database/README.md`](09-database/README.md) |
+| API | 47 operations across 43 paths, OpenAPI 3.1, 15 error codes | [`10-api/README.md`](10-api/README.md) |
+| Algorithms | 16 algorithms with pseudocode, complexity, and concurrency scenarios | [`11-algorithms/README.md`](11-algorithms/README.md) |
+| UI/UX | 30 routes, 23 wireframe specifications, page-to-API map, WCAG 2.2 AA target | [`12-ui-ux/README.md`](12-ui-ux/README.md) |
+| Security | Control map, 46 STRIDE threats, 81 verification checks | [`13-security/README.md`](13-security/README.md) |
+| Testing | 178 planned test cases (21 unit / 135 integration / 22 end-to-end), RTM | [`14-testing/README.md`](14-testing/README.md) |
+| Infrastructure | Environments, CI/CD, migrations, backup, rollback, runbook | [`15-infrastructure/README.md`](15-infrastructure/README.md) |
+| Project management | Milestone DAG, gates, DoR/DoD, 103 backlog tasks | [`16-project-management/README.md`](16-project-management/README.md) |
+| Review | Gap analysis, decision register, 97-item checklist, readiness report | [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md) |
+
+### 9.2 Verification actually performed
+
+Structural checks over the Markdown and YAML only. **No renderer, schema
+validator, or test runner is installed**, so nothing was executed against a
+system.
+
+| Check | Method | Result |
+| --- | --- | --- |
+| Internal Markdown links | Resolve every relative link to a file | 0 broken |
+| Duplicate headings per file | Group and compare headings | 0 duplicates |
+| Diagram ID uniqueness | Regex extraction across all documents | 73 unique IDs |
+| Diagram blocks | Count fences | 86 Mermaid, 1 PlantUML |
+| API catalogue vs. OpenAPI | Count operations in both | 47 / 47 |
+| Test case count | Count table rows by prefix | 178 |
+| Data dictionary tables | Count table sections | 24 application tables |
+| Mermaid / PlantUML rendering | — | **Not performed** |
+| OpenAPI schema validation | — | **Not performed** |
+| Lint, typecheck, tests, build | — | **Not performed — no project exists** |
+
+### 9.3 Still open
+
+| Item | State |
+| --- | --- |
+| `C-2` / `OQ-023` rule-ID reconciliation | Open — needs an `AGENTS.md` rule change |
+| `OQ-024` concurrency control, `OQ-025` hold/payment atomicity | Designed, awaiting approval |
+| `OQ-001`–`OQ-022`, `OQ-026`–`OQ-031` | Recommended defaults, not approved policy |
+| 5 proposed ADRs | Awaiting accept or reject |
+| Visual identity, backup RPO/RTO | Awaiting approval |
+| Constraint, transaction, and webhook behaviour | Designed, never executed |
+
+### 9.4 Commit status
+
+Nothing was committed, pushed, or deployed in this milestone. Working tree:
+
+```text
+ M AGENTS.md
+ M docs/README.md
+?? docs/06-discovery/
+?? docs/07-architecture/
+?? docs/08-diagrams/
+?? docs/09-database/
+?? docs/10-api/
+?? docs/11-algorithms/
+?? docs/12-ui-ux/
+?? docs/13-security/
+?? docs/14-testing/
+?? docs/15-infrastructure/
+?? docs/16-project-management/
+?? docs/17-pre-code-review/
+```
+
+### 9.5 Next milestone
+
+**M02 — Monorepo scaffold, tooling, and CI baseline**, after the owner clears the
+gate in §9.3. It is the first milestone that can turn unverified design into
+verified behaviour. Not started.
+

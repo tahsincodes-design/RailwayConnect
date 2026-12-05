@@ -805,6 +805,55 @@ Required documentation set:
 - Deployment plan
 - Development progress
 
+### 15.1 Delivered documentation map
+
+The set above is delivered under `docs/` in the following layout. It was added
+when the pre-code engineering milestone completed; no existing rule changed.
+
+```text
+docs/
+├─ 01-project-overview.md
+├─ 02-software-requirements-specification.md
+├─ 03-user-roles-and-permissions.md
+├─ 04-use-cases-and-user-stories.md
+├─ 05-mvp-scope.md
+├─ 06-discovery/
+├─ 07-architecture/          # HLD, LLD, adr/ADR-0001…ADR-0012
+├─ 08-diagrams/              # architecture, uml, data-flow, flowcharts,
+│                            # sequence, state-machines, deployment
+├─ 09-database/              # model, seat-inventory, data-dictionary
+├─ 10-api/                   # contract prose and openapi.yaml
+├─ 11-algorithms/
+├─ 12-ui-ux/                 # design system, wireframes, page-api map
+├─ 13-security/              # plan, threat model, checklist
+├─ 14-testing/               # strategy, test cases, traceability matrix
+├─ 15-infrastructure/
+├─ 16-project-management/    # roadmap, backlog
+├─ 17-pre-code-review/       # gap analysis, decisions, checklist, readiness
+├─ PROGRESS.md
+└─ README.md
+```
+
+Business rules remain in `02-software-requirements-specification.md` §5. A
+dedicated rules document is proposed but not created, because moving rule IDs is
+a controlled change (`OQ-021`, `OQ-023`).
+
+### 15.2 Pre-code approval gate
+
+Application implementation does not begin until the owner has:
+
+1. Resolved `OQ-023` (rule-ID reconciliation) and approved the corresponding
+   update to this file.
+2. Accepted or rejected the proposed ADRs listed in
+   `docs/07-architecture/adr/README.md`.
+3. Accepted `OQ-024` (concurrency control) and `OQ-025` (hold and payment
+   atomicity), because they define correctness for the two riskiest operations.
+4. Confirmed the milestone numbering in `OQ-022`.
+
+Status, evidence, and the current verdict are recorded in
+`docs/17-pre-code-review/readiness-report.md`. That report is the authoritative
+gate record; this section only states the condition.
+
 ---
 
 ## 16. Environment and configuration
