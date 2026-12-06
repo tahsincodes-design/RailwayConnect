@@ -3,7 +3,7 @@
 - **Status:** Approved
 - **Last updated:** 2026-12-06
 - **Owner:** Project owner
-- **Latest milestone:** Pre-code engineering (documentation only) — see §9
+- **Latest milestone:** API structure scaffold (placeholders only) — see §11
 - **Related:** [`README.md`](README.md), [`01-project-overview.md`](01-project-overview.md), [`02-software-requirements-specification.md`](02-software-requirements-specification.md), [`03-user-roles-and-permissions.md`](03-user-roles-and-permissions.md), [`04-use-cases-and-user-stories.md`](04-use-cases-and-user-stories.md), [`05-mvp-scope.md`](05-mvp-scope.md), [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md)
 
 > RailConnect is a simulated railway booking product. No real tickets, payments,
@@ -399,4 +399,85 @@ was cleared. Agent configuration does not close any item in
 
 Unchanged: **M02 — Monorepo scaffold, tooling, and CI baseline**, pending owner
 approval. Not started.
+
+---
+
+## 11. Milestone record — API structure scaffold (placeholders only)
+
+| Field | Value |
+| --- | --- |
+| **Milestone** | API structure scaffold: directory layout, naming, routing map, endpoint registry |
+| **Scope** | Documentation plus non-executable placeholder files. No behaviour |
+| **Started** | 2026-12-06 |
+| **Completed (this scope)** | 2026-12-06 |
+| **Application code** | None — every placeholder contains comments only |
+| **Dependencies installed** | None |
+| **Database** | None |
+| **Tests executed** | None — no runner exists |
+| **Milestone gate** | Unchanged; `OQ-023`, `OQ-024`, `OQ-025` remain open |
+
+### 11.1 What this milestone added
+
+| Area | Delivered | Document |
+| --- | --- | --- |
+| Endpoint registry | 21 modules, 47 operations, 43 paths, admin mount rule, 12 conflict rows, 12 reserved paths | [`10-api/endpoint-registry.md`](10-api/endpoint-registry.md) |
+| Directory structure | Real file tree, naming conventions, layering rule, module inventory, responsibility matrix, routing and pipeline diagrams, frontend map | [`10-api/directory-structure.md`](10-api/directory-structure.md) |
+| Placeholder skeleton | 152 `apps/api/src` files (126 module + 26 platform) | `apps/api/src/` |
+| Frontend placeholders | 23 files (21 `lib/api` + 2 `lib/query`) | `apps/web/src/lib/` |
+| Shared placeholders | 11 files (`api`, `constants`, `domain`) | `packages/shared/src/` |
+| Index | Two new rows (area 10, Proposed) and structure tree | [`README.md`](README.md) §3, §5 |
+
+Counts were produced from the real listing, not estimated:
+
+| Group | Count | How counted |
+| --- | --- | --- |
+| Module placeholders | 126 | 21 folders × 6 layer files |
+| Platform files (`apps/api/src`, excluding `modules/`) | 26 | app + main + 2 config + 1 db + 2 errors + 13 middleware + 2 responses + 1 router + 3 lib |
+| Frontend placeholders | 23 | 21 `lib/api` + 2 `lib/query` |
+| Shared placeholders | 11 | 5 `api` + 4 `constants` + 2 `domain` |
+| **Total placeholder files** | **186** | 152 API + 23 web + 11 shared |
+
+**Two API documents were created**, `endpoint-registry.md` and
+`directory-structure.md`. The index (`README.md`) and this record were edited.
+
+### 11.2 Verification actually performed
+
+Structural inspection over the filesystem and Markdown only. **No renderer,
+schema validator, linter, type checker, test runner, or build tool is
+installed**, so nothing was executed against a system.
+
+| Check | Method | Result |
+| --- | --- | --- |
+| Placeholder file list | `Get-ChildItem -Recurse apps,packages -File` | 186 files, all comment-only |
+| Module folder count | Count directories under `apps/api/src/modules` | 21 |
+| Module layer files | Count files under `modules` | 126 (21 × 6) |
+| Platform file count | Count `apps/api/src` minus `modules` | 26 |
+| Frontend placeholder count | Count `apps/web` files | 23 (21 + 2) |
+| Shared placeholder count | Count `packages/shared` files | 11 |
+| Mermaid rendering | — | **Not performed** — no renderer installed |
+| OpenAPI validation | — | **Not performed** |
+| Lint, typecheck, tests, build | — | **Not performed — no project exists** |
+
+### 11.3 Still open
+
+| Item | State |
+| --- | --- |
+| `OQ-023`, `OQ-024`, `OQ-025` | Open — pre-code gate unchanged |
+| 5 proposed ADRs | Awaiting accept or reject |
+| `CF-02`, `CF-05`, `CF-07`, `CF-08`, `CF-11`, `CF-12` | Awaiting owner or architect decision |
+| Fare-model ADR | Not written; `fares` has no approved rule set |
+| Router registration, validation, services, repositories, migrations | Not started |
+| Tests | None written; none executed |
+
+### 11.4 Commit status
+
+No commit, push, or deployment was performed. All changes remain in the working
+tree, including the placeholder files and both API documents. `AGENTS.md` was
+not edited.
+
+### 11.5 Next milestone
+
+Unchanged: **M02 — Monorepo scaffold, tooling, and CI baseline**, after the owner
+clears the gate in §11.3. The scaffold established here is a layout, not a
+working application. Not started.
 

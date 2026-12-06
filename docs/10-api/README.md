@@ -6,7 +6,9 @@
 - **Related:** [`openapi.yaml`](openapi.yaml), [`../07-architecture/adr/ADR-0004-rest-api.md`](../07-architecture/adr/ADR-0004-rest-api.md), [`../13-security/README.md`](../13-security/README.md)
 
 > Contract only. No controller, handler, or server code exists. The
-> machine-readable specification is [`openapi.yaml`](openapi.yaml).
+> machine-readable specification is [`openapi.yaml`](openapi.yaml). The API is
+> still contract-only; a placeholder directory structure is now planned under
+> `apps/api/src/modules/` with no executable code.
 
 ---
 
@@ -613,3 +615,14 @@ Specific validation highlights:
 | Exact refund tier schema | M10 | `OQ-005` |
 | Whether `GET /trips/{id}` exposes draft trips to operators | M11 | `OQ-016` |
 | Ticket format (HTML vs PDF vs JSON) | M10 | `OQ-012` |
+
+---
+
+## 11. Structure documents
+
+- [`endpoint-registry.md`](endpoint-registry.md) — module ownership, route file,
+  and mounting for all 47 operations. The registry owns **code location**; this
+  document and `openapi.yaml` own the wire contract.
+- [`directory-structure.md`](directory-structure.md) — planned repository and
+  module layout, naming conventions, layer responsibilities, and the routing and
+  request-pipeline diagrams.

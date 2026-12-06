@@ -8,7 +8,7 @@ architecture, business rules, security, testing, and delivery plan.
 - **Last updated:** 2026-12-06
 - **Current milestone:** Pre-code engineering (documentation only)
 - **Next milestone:** M02 — Monorepo scaffold, tooling, and CI baseline (not started)
-- **Repository state:** Documentation only; no application code, dependencies, or database
+- **Repository state:** Documentation plus non-executable API placeholder files (comments only); no dependencies, no database, no executable code
 
 > RailConnect is an independent educational and portfolio project. It is not
 > affiliated with Bangladesh Railway and does not sell official railway
@@ -71,6 +71,8 @@ change. Requirements marked `OQ-###` are pending decisions, not approved policy.
 | 09 | [`09-database/data-dictionary.md`](09-database/data-dictionary.md) | Every table, column, type, default, key, and rule | Approved |
 | 10 | [`10-api/README.md`](10-api/README.md) | Endpoint catalogue, error contract, idempotency, rate limits | Approved |
 | 10 | [`10-api/openapi.yaml`](10-api/openapi.yaml) | Machine-readable OpenAPI 3.1 contract | Approved (unvalidated) |
+| 10 | [`10-api/endpoint-registry.md`](10-api/endpoint-registry.md) | Module ownership, route file, and mount point for all 47 operations | Proposed |
+| 10 | [`10-api/directory-structure.md`](10-api/directory-structure.md) | Planned repository tree, naming conventions, layering, routing hierarchy, frontend mapping | Proposed |
 | 11 | [`11-algorithms/README.md`](11-algorithms/README.md) | Sixteen algorithms with pseudocode, complexity, and failure modes | Approved |
 | 12 | [`12-ui-ux/README.md`](12-ui-ux/README.md) | Design system, IA, sitemap, components, states, accessibility | Approved (structure) / Proposed (visual) |
 | 12 | [`12-ui-ux/wireframes.md`](12-ui-ux/wireframes.md) | Low-fidelity layout specification for 23 screens | Approved |
@@ -171,7 +173,9 @@ docs/
 │  └─ data-dictionary.md
 ├─ 10-api/
 │  ├─ README.md
-│  └─ openapi.yaml
+│  ├─ openapi.yaml
+│  ├─ endpoint-registry.md
+│  └─ directory-structure.md
 ├─ 11-algorithms/
 │  └─ README.md
 ├─ 12-ui-ux/
@@ -197,6 +201,19 @@ docs/
    ├─ pre-code-checklist.md
    └─ readiness-report.md
 ```
+
+Placeholder application directories (comment-only files, not executable):
+
+```text
+apps/
+├─ api/src/       # 21 modules × 6 layer files + platform files (152 placeholders)
+└─ web/src/lib/   # api/ service placeholders + query/ placeholders (23 placeholders)
+packages/
+└─ shared/src/    # api/, constants/, domain/ placeholders (11 placeholders)
+```
+
+The full tree, naming conventions, and layering rule are in
+[`10-api/directory-structure.md`](10-api/directory-structure.md).
 
 Agent configuration lives outside `docs/`:
 
