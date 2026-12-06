@@ -1030,3 +1030,56 @@ installation, or feature implementation yet. Any command or file that implies
 otherwise is planned, not existing.
 
 The next milestone must be approved before work begins.
+
+---
+
+## 22. Specialized multi-agent environment
+
+Development is coordinated by specialized OpenCode agents instead of a single
+general-purpose agent. The configuration is additive: it does not change any rule
+in this document, the stack, the requirements, or an approved ADR.
+
+### 22.1 Location and registration
+
+- Agent definitions: `.opencode/agents/**/*.md` (Markdown frontmatter plus prompt).
+- Project configuration: `opencode.jsonc` (`default_agent`, global permissions).
+- Agent IDs are derived from the file path, for example
+  `development/reservation-engineer`.
+- Full inventory, permission matrix, and workflows:
+  `docs/18-multi-agent/README.md`.
+
+### 22.2 Agents
+
+| Category | Agents |
+| --- | --- |
+| Primary | `orchestrator` (default), `planner` (read-only) |
+| Architecture | `architecture/system-architect`, `architecture/requirements-analyst`, `architecture/api-architect` |
+| Development | `development/frontend-engineer`, `backend-engineer`, `database-engineer`, `authentication-engineer`, `railway-domain-engineer`, `reservation-engineer`, `payment-engineer`, `integration-engineer` |
+| Design | `design/ui-ux-designer`, `design/design-system-engineer`, `design/accessibility-specialist` |
+| Quality | `quality/security-engineer`, `quality/test-engineer`, `quality/code-reviewer`, `quality/debugging-engineer`, `quality/performance-engineer` |
+| Operations | `operations/devops-engineer`, `operations/documentation-engineer`, `operations/project-manager` |
+
+### 22.3 Rules that the configuration enforces
+
+1. **Least privilege.** Every agent starts from `edit * → deny` and receives only
+   the paths it owns. Reviewers, analysts, and planners cannot edit at all.
+2. **No delegation loops.** Only the Orchestrator may launch subagents;
+   `experimental.subagent_depth` is `1`.
+3. **No automatic release actions.** `git push`, `git commit`, history rewrites,
+   `npm publish`, deployment commands, and destructive database commands are denied
+   in `opencode.jsonc`.
+4. **Shell is opt-in.** Commands ask by default; only read-only inspection and
+   verification commands are pre-approved.
+5. **One writer per file per round.** Parallelism is limited to disjoint file sets.
+6. **Read-only review.** `security-engineer`, `code-reviewer`,
+   `accessibility-specialist`, `performance-engineer`, and `requirements-analyst`
+   propose remediation and never apply it.
+7. **Evidence over assertion.** No agent may report a test, render, or measurement
+   that did not run.
+
+### 22.4 Precedence
+
+When an agent's prompt and this document disagree, this document wins. When this
+document and an owner instruction disagree, the owner decides. The pre-code gate in
+§15.2 and `docs/17-pre-code-review/readiness-report.md` still applies to every
+agent, including the Orchestrator.

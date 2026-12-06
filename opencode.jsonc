@@ -1,0 +1,60 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // The Orchestrator is the default primary agent for this project.
+  // Specialized agents live in .opencode/agents/ and are registered by
+  // directory path, so they are not duplicated here.
+  "default_agent": "orchestrator",
+
+  // A subagent may not start further subagents. The Orchestrator is the only
+  // delegating agent, which prevents uncontrolled delegation loops.
+  "experimental": {
+    "subagent_depth": 1,
+  },
+
+  "permissions": [
+    // Anything outside the project requires an explicit decision.
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+    // Shell is opt-in: ask by default, allow read-only inspection and
+    // verification commands, then hard-deny irreversible or release actions.
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git log*", "effect": "allow" },
+    { "action": "shell", "resource": "git show*", "effect": "allow" },
+    { "action": "shell", "resource": "git branch*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run lint*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run typecheck*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run test*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run build*", "effect": "allow" },
+    { "action": "shell", "resource": "npm test*", "effect": "allow" },
+    { "action": "shell", "resource": "npx tsc*", "effect": "allow" },
+    { "action": "shell", "resource": "npx vitest*", "effect": "allow" },
+    { "action": "shell", "resource": "npx playwright test*", "effect": "allow" },
+    { "action": "shell", "resource": "prisma validate*", "effect": "allow" },
+    { "action": "shell", "resource": "prisma format*", "effect": "allow" },
+
+    // Version control and release actions are never automatic.
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
+    { "action": "shell", "resource": "git commit*", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "deny" },
+    { "action": "shell", "resource": "git clean*", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase*", "effect": "deny" },
+    { "action": "shell", "resource": "git branch -D*", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout --*", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr create*", "effect": "deny" },
+    { "action": "shell", "resource": "gh release*", "effect": "deny" },
+    { "action": "shell", "resource": "npm publish*", "effect": "deny" },
+
+    // Deployment and destructive database operations require the owner.
+    { "action": "shell", "resource": "vercel*", "effect": "deny" },
+    { "action": "shell", "resource": "render*", "effect": "deny" },
+    { "action": "shell", "resource": "prisma migrate deploy*", "effect": "deny" },
+    { "action": "shell", "resource": "prisma migrate reset*", "effect": "deny" },
+    { "action": "shell", "resource": "prisma db push*", "effect": "deny" },
+    { "action": "shell", "resource": "psql*drop*", "effect": "deny" },
+    { "action": "shell", "resource": "psql*truncate*", "effect": "deny" }
+  ],
+}

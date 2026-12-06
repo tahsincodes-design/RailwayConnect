@@ -353,3 +353,50 @@ Nothing was committed, pushed, or deployed in this milestone. Working tree:
 gate in §9.3. It is the first milestone that can turn unverified design into
 verified behaviour. Not started.
 
+---
+
+## 10. Milestone record — specialized multi-agent environment
+
+| Field | Value |
+| --- | --- |
+| **Milestone** | Agent environment configuration (no application development) |
+| **Scope** | OpenCode agent definitions, project configuration, documentation |
+| **Completed** | 2026-12-06 |
+| **Application code** | None |
+| **Dependencies installed** | None |
+| **Database** | None |
+| **Tests executed** | None — no runner exists |
+| **Milestone gate** | Unchanged; `OQ-023`, `OQ-024`, `OQ-025` remain open |
+
+### 10.1 What was configured
+
+| Area | Delivered |
+| --- | --- |
+| Agents | 24 definitions under `.opencode/agents/` (2 primary-capable, 22 subagents) |
+| Default agent | `orchestrator` in `opencode.jsonc` |
+| Permissions | Project-wide shell/directory policy plus per-agent edit scopes |
+| Documentation | `docs/18-multi-agent/README.md` with 7 diagrams |
+| Governance | `AGENTS.md` §22 (additive), `docs/README.md` index entry |
+
+### 10.2 Verification performed
+
+| Check | Result |
+| --- | --- |
+| Frontmatter delimiters and keys | 24 / 24 valid; 0 unsupported or deprecated keys |
+| `opencode.jsonc` parse | Valid; `default_agent: orchestrator`; 34 global rules |
+| Agent ID uniqueness | 24 unique, 0 duplicates |
+| Agent discovery (`opencode debug agents`) | 24 custom agents plus 7 preserved built-ins |
+| Read-only edit restrictions | 6 / 6 read-only agents deny all edits |
+| Mermaid rendering | **Not performed** — no renderer installed |
+
+### 10.3 Results
+
+No application code was created, no dependency was installed, and no milestone gate
+was cleared. Agent configuration does not close any item in
+`docs/17-pre-code-review/pre-code-checklist.md`.
+
+### 10.4 Next milestone
+
+Unchanged: **M02 — Monorepo scaffold, tooling, and CI baseline**, pending owner
+approval. Not started.
+

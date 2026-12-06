@@ -88,6 +88,7 @@ change. Requirements marked `OQ-###` are pending decisions, not approved policy.
 | 17 | [`17-pre-code-review/decision-register.md`](17-pre-code-review/decision-register.md) | `OQ-001`–`OQ-031` with recommendations and blocking milestones | Approved |
 | 17 | [`17-pre-code-review/pre-code-checklist.md`](17-pre-code-review/pre-code-checklist.md) | 97-item readiness gate | Approved |
 | 17 | [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md) | Readiness assessment and verdict | Final |
+| 18 | [`18-multi-agent/README.md`](18-multi-agent/README.md) | Specialized agent inventory, permissions, delegation rules, and workflows | Approved (configuration) |
 | — | [`PROGRESS.md`](PROGRESS.md) | Milestone record | Approved |
 | — | [`README.md`](README.md) | This index | Approved |
 
@@ -117,7 +118,8 @@ change. Requirements marked `OQ-###` are pending decisions, not approved policy.
 | --- | --- |
 | Architecture Decision Records | 12 |
 | Numbered diagrams (`D-*`) | 73 |
-| Diagram blocks (Mermaid + PlantUML) | 87 |
+| Diagram blocks in the product documentation (Mermaid + PlantUML) | 87 |
+| Multi-agent diagrams (`MA-*`) | 7 |
 | API operations | 47 |
 | API paths | 43 |
 | Application database tables | 24 |
@@ -128,6 +130,7 @@ change. Requirements marked `OQ-###` are pending decisions, not approved policy.
 | Security checks | 81 |
 | Test cases | 178 |
 | Backlog tasks | 103 |
+| Specialized agents | 24 |
 
 Counts are structural: they were produced by counting entries in the documents,
 not estimated. Update them when the documents change.
@@ -193,6 +196,13 @@ docs/
    ├─ decision-register.md
    ├─ pre-code-checklist.md
    └─ readiness-report.md
+```
+
+Agent configuration lives outside `docs/`:
+
+```text
+.opencode/agents/     # 24 agent definitions (2 primary-capable, 22 subagents)
+opencode.jsonc        # default agent and project-wide permission rules
 ```
 
 ### 5.1 Numbering decision
