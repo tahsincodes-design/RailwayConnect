@@ -45,12 +45,6 @@
  * Registry: docs/10-api/endpoint-registry.md
  */
 
-import express, { type Express, type Request, type Response } from 'express';
+import app from "./app.ts";
 
-const app: Express = express();
-
-app.get('/', (req: Request, res: Response) => {
-  res.send('Hello World!');
-});
-
-app.listen(5000);
+app.listen(9000);

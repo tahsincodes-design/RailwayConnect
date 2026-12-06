@@ -31,3 +31,9 @@
  * Contract: docs/10-api/README.md §2, §8 (API-CAT-05/06)
  * Registry: docs/10-api/endpoint-registry.md
  */
+import {Router} from "express";
+import * as trainController from "./train.controller.ts";
+
+export const trainRouter = Router();
+
+trainRouter.get('/', trainController.getAllTrains); 

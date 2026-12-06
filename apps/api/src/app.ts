@@ -42,3 +42,16 @@
  * Contract: AGENTS.md §6.3, §6.4, §12.4, §16; docs/07-architecture/LLD.md §20
  * Registry: docs/10-api/endpoint-registry.md
  */
+import express, { type Express, type Request, type Response } from 'express';
+import { availabilityRouter } from './modules/availablity/availability.route.ts';
+import router from './routes/index.ts';
+
+const app: Express = express();
+console.log('Starting server on port 9000...');
+
+app.use('/api/v1', router);
+app.get('/', (req: Request, res: Response) => {
+  res.send('Hello World!');
+});
+
+export default app;
