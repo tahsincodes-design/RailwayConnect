@@ -42,16 +42,62 @@
  * Contract: AGENTS.md §6.3, §6.4, §12.4, §16; docs/07-architecture/LLD.md §20
  * Registry: docs/10-api/endpoint-registry.md
  */
-import express, { type Express, type Request, type Response } from 'express';
-import { availabilityRouter } from './modules/availablity/availability.route.ts';
-import router from './routes/index.ts';
+import express, {
+  type Express,
+  type Request,
+  type Response,
+} from "express";
+
+import cors from "cors";
+import dotenv from "dotenv";
+import router from "./routes/index.ts";
+import pool from "./config/db.ts";
+
+dotenv.config();
 
 const app: Express = express();
-console.log('Starting server on port 9000...');
 
-app.use('/api/v1', router);
-app.get('/', (req: Request, res: Response) => {
-  res.send('Hello World!');
+// Middleware
+app.use(
+  cors({
+    origin:
+      process.env.FRONTEND_URL ||
+      "http://localhost:3000",
+    credentials: true,
+  })
+);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Existing API routes
+app.use("/api/v1", router);
+
+// Root route
+app.get("/", (req: Request, res: Response) => {
+  res.send("RailwayConnect server is running!");
+});
+
+// PostgreSQL testing route
+app.get("/db-test", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT current_database(), NOW()"
+    );
+
+    res.json({
+      success: true,
+      message: "Database is connected!",
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed",
+    });
+  }
 });
 
 export default app;

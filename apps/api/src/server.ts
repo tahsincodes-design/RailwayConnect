@@ -45,6 +45,27 @@
  * Registry: docs/10-api/endpoint-registry.md
  */
 
+import "dotenv/config";
 import app from "./app.ts";
+import { connectDB } from "./config/db.ts";
 
-app.listen(9000);
+const PORT = Number(process.env.PORT || 9000);
+
+const startServer = async () => {
+    try {
+        // Connect PostgreSQL
+        await connectDB();
+
+        // Start Express server
+        app.listen(PORT, () => {
+            console.log(
+                `Server running on http://localhost:${PORT}`
+            );
+        });
+    } catch (error) {
+        console.error("Server startup failed:", error);
+        process.exit(1);
+    }
+};
+
+startServer();

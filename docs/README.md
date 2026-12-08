@@ -69,6 +69,7 @@ change. Requirements marked `OQ-###` are pending decisions, not approved policy.
 | 09 | [`09-database/README.md`](09-database/README.md) | ERD, constraints, indexes, transaction boundaries, migrations | Approved |
 | 09 | [`09-database/seat-inventory.md`](09-database/seat-inventory.md) | Segment-safe allocation design with worked examples | Approved |
 | 09 | [`09-database/data-dictionary.md`](09-database/data-dictionary.md) | Every table, column, type, default, key, and rule | Approved |
+| 09 | [`09-database/trains-schema.md`](09-database/trains-schema.md) | Trains entity, plus where origin, destination, arrival, departure, duration, and status actually live; open gaps | Proposed |
 | 10 | [`10-api/README.md`](10-api/README.md) | Endpoint catalogue, error contract, idempotency, rate limits | Approved |
 | 10 | [`10-api/openapi.yaml`](10-api/openapi.yaml) | Machine-readable OpenAPI 3.1 contract | Approved (unvalidated) |
 | 10 | [`10-api/endpoint-registry.md`](10-api/endpoint-registry.md) | Module ownership, route file, and mount point for all 47 operations | Proposed |

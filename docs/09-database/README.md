@@ -3,7 +3,7 @@
 - **Status:** Approved
 - **Last updated:** 2026-12-06
 - **Phase:** E1–E4 — Conceptual, logical, and physical design
-- **Related:** [`data-dictionary.md`](data-dictionary.md), [`seat-inventory.md`](seat-inventory.md), [`../07-architecture/adr/ADR-0009-segment-reservation.md`](../07-architecture/adr/ADR-0009-segment-reservation.md)
+- **Related:** [`data-dictionary.md`](data-dictionary.md), [`seat-inventory.md`](seat-inventory.md), [`trains-schema.md`](trains-schema.md), [`../07-architecture/adr/ADR-0009-segment-reservation.md`](../07-architecture/adr/ADR-0009-segment-reservation.md)
 
 > Design only. No migration has been written and no database exists. Prisma
 > models will be created in the scaffold milestone; the exclusion constraint and

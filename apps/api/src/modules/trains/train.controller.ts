@@ -27,33 +27,8 @@
  * Registry: docs/10-api/endpoint-registry.md
  */
 import type { Request, Response } from "express";
+import trainService from "./train.service.ts";
 export const getAllTrains = async (req: Request, res: Response) => {
-    res.send({data: [
-        {
-            id: 1,
-            name: "Train A",
-            status: "on time"
-        },
-        {
-            id: 2,
-            name: "Train B",
-            status: "delayed"               
-
-        },
-        {
-            id: 3,
-            name: "Train C",
-            status: "on time"
-        },
-        {
-            id: 4,
-            name: "Train D",
-            status: "on time"
-        },
-        {
-            id: 5,
-            name: "Train E",
-            status: "on time"
-        }
-    ]})
+    const trains = await trainService.loadAllTrains();
+    res.send({data: trains})
 }
