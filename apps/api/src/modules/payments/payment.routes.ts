@@ -34,3 +34,11 @@
  * Contract: docs/10-api/README.md §7
  * Registry: docs/10-api/endpoint-registry.md
  */
+
+import { Router } from "express";
+import paymentController from "./payment.controller.ts";
+
+export const paymentRouter = Router();
+
+paymentRouter.get('/', paymentController.getAllPayments);
+

@@ -36,3 +36,24 @@
  * Contract: docs/10-api/README.md §7
  * Registry: docs/10-api/endpoint-registry.md
  */
+export type PaymentStatus =
+    | "PENDING"
+    | "CAPTURED"
+    | "FAILED"
+    | "CANCELLED"
+    | "REFUNDED"
+    | "PARTIALLY_REFUNDED";
+
+export interface Payment {
+    id: string;
+    booking_id: string;
+    amount_minor: number;
+    currency: "BDT";
+    status: PaymentStatus;
+    provider: string;
+    provider_reference: string | null;
+    idempotency_key: string;
+    checkout_url: string | null;
+    created_at: Date;
+    updated_at: Date;
+}

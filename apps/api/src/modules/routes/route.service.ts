@@ -33,3 +33,4 @@
  * Contract: docs/10-api/README.md §8 (API-CAT-09/10)
  * Registry: docs/10-api/endpoint-registry.md
  */
+

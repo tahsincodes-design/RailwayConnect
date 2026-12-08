@@ -55,3 +55,17 @@
  * Contract: docs/10-api/README.md §7
  * Registry: docs/10-api/endpoint-registry.md
  */
+
+import pool from "../../config/db.ts";
+import type { Payment } from "./payment.model.ts";
+
+const loadAllPayments = async (): Promise<Payment[]> => {
+    const result = await pool.query<Payment>(
+        "SELECT * FROM payments"
+    );
+
+    return result.rows;
+};
+export default {
+    loadAllPayments
+}

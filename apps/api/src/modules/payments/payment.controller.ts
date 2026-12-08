@@ -37,3 +37,17 @@
  * Contract: docs/10-api/README.md §7
  * Registry: docs/10-api/endpoint-registry.md
  */
+import type { Request, Response } from "express";
+import paymentService from "./payment.service.ts";
+
+const getAllPayments = async (req: Request, res: Response) => {
+    const payments = await paymentService.loadAllPayments();
+    res.status(200).json({
+        success: true,
+        data: payments
+    });
+};
+
+export default {
+    getAllPayments
+};
