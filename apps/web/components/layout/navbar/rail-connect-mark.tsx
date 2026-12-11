@@ -1,6 +1,14 @@
 import { cn } from "@/lib/utils"
 
-export function RailConnectMark({ className }: { className?: string }) {
+type RailConnectMarkProps = {
+  className?: string
+  tone?: "brand" | "ivory"
+}
+
+export function RailConnectMark({
+  className,
+  tone = "brand",
+}: RailConnectMarkProps) {
   return (
     <svg
       aria-hidden="true"
@@ -8,10 +16,15 @@ export function RailConnectMark({ className }: { className?: string }) {
       fill="none"
       className={cn("size-10", className)}
     >
-      <rect width="36" height="36" rx="11" className="fill-primary" />
+      <rect
+        width="36"
+        height="36"
+        rx="11"
+        className={tone === "ivory" ? "fill-canvas" : "fill-primary"}
+      />
       <path
         d="M12 8.5v19M24 8.5v19"
-        className="stroke-canvas"
+        className={tone === "ivory" ? "stroke-primary" : "stroke-canvas"}
         strokeWidth="1.6"
         strokeLinecap="round"
       />

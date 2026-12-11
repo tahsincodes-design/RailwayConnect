@@ -2,11 +2,13 @@ import type { Metadata } from "next"
 import { Info } from "lucide-react"
 
 import { ExploreBangladesh } from "@/components/home/explore-bangladesh"
+import { FinalCta } from "@/components/home/final-cta"
 import { Hero } from "@/components/home/hero"
 import { PopularRoutes } from "@/components/home/popular-routes"
 import { RailwayExperience } from "@/components/home/railway-experience"
 import { ServiceHighlights } from "@/components/home/service-highlights"
 import { TrainSearch } from "@/components/home/train-search"
+import { SiteFooter } from "@/components/layout/site-footer"
 
 export const metadata: Metadata = {
   title: "RailConnect — Every journey. A new story.",
@@ -52,6 +54,8 @@ export default function Page() {
       <PopularRoutes />
       <ExploreBangladesh />
       <RailwayExperience />
+      <FinalCta />
+      <SiteFooter />
     </>
   )
 }

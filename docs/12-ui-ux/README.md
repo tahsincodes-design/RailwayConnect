@@ -467,6 +467,9 @@ Emerald Premium Transit tokens.
 | Area | Implemented behaviour |
 | --- | --- |
 | Hero | Editorial split layout, Playfair Display headline, forest/ivory palette, restrained gold frame, locally hosted station photograph |
+| Final CTA | Forest band with Playfair headline, gold "Find your train" action, and a decorative sleeper-and-rail line; scroll-revealed with the shared `Reveal` utility |
+| Footer | Four-column brand matrix, approved-route quick links, popular routes linked into `/search`, passenger support actions, mandatory disclaimer, and copyright |
+| Legal links | Omitted because no legal or privacy routes are approved in the route map |
 | Motion | Staggered text rise, one image reveal, one search-card fade-up, animated station swap; `prefers-reduced-motion` removes delays and durations |
 | Station fields | Accessible combobox with typed filtering, `listbox`/`option` semantics, arrow-key navigation, Enter selection, Escape close, and visible focus |
 | Search contract | Hands off to approved `/search?from=&to=&date=&class=`; `API-SRC-01` defines no passenger-count parameter, so no passenger field is shown |
