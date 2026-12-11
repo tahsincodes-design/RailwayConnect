@@ -54,7 +54,7 @@ const DESTINATIONS: Destination[] = [
     image: "/images/destination-khulna.jpg",
     imageAlt:
       "A calm mangrove-lined channel in the Sundarbans, Khulna.",
-    imagePosition: "object-[center_55%]",
+    imagePosition: "object-[center_65%]",
   },
 ]
 

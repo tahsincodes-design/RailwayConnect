@@ -32,7 +32,6 @@ export function DestinationCard({
   return (
     <Link
       href={`/search?to=${encodeURIComponent(destination.code)}`}
-      aria-label={`Explore trains to ${destination.name}`}
       className={cn(
         "group/card relative block h-full overflow-hidden rounded-3xl bg-brand shadow-card transition-shadow duration-300 hover:shadow-float focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none",
         className
