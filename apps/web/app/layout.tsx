@@ -1,29 +1,64 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import {
+  Inter,
+  JetBrains_Mono,
+  Manrope,
+  Playfair_Display,
+} from "next/font/google"
 
 import "./globals.css"
+import { SiteHeader } from "@/components/layout/navbar/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { getNavbarSession } from "@/lib/navbar-session"
+import { cn } from "@/lib/utils"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-playfair",
+  display: "swap",
 })
 
-export default function RootLayout({
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+})
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+})
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const { user } = await getNavbarSession()
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased",
+        playfair.variable,
+        manrope.variable,
+        inter.variable,
+        jetbrainsMono.variable
+      )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SiteHeader user={user} />
+          <main id="main-content">{children}</main>
+        </ThemeProvider>
       </body>
     </html>
   )

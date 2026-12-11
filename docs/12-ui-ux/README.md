@@ -1,17 +1,23 @@
 # UI/UX Architecture
 
-- **Status:** Approved (structure) / **Proposed** (visual identity)
-- **Last updated:** 2026-12-06
-- **Phase:** H — UI/UX planning
+- **Status:** Approved
+- **Last updated:** 2026-12-11
+- **Phase:** H — UI/UX design system and token implementation
 - **Related:** [`wireframes.md`](wireframes.md), [`page-api-map.md`](page-api-map.md), [`../02-software-requirements-specification.md`](../02-software-requirements-specification.md)
 
-> No frontend code exists. No Figma file exists. This document specifies the
-> system; [`wireframes.md`](wireframes.md) provides structured low-fidelity
-> layouts. High-fidelity visual design is an **external pending task** and is not
-> claimed as complete.
->
-> `AGENTS.md` §12.3 forbids finalising colours, typography, or branding before
-> design approval. Everything visual below is **proposed**.
+> The **Emerald Premium Transit** visual identity is approved. Its semantic
+> tokens, typography, radii, shadows, and motion utilities are implemented in
+> `apps/web/app/globals.css` and `apps/web/app/layout.tsx`.
+> [`wireframes.md`](wireframes.md) remains the low-fidelity layout source. No
+> Figma file exists; high-fidelity page compositions are still pending.
+
+## 0. Emerald Premium Transit
+
+A premium editorial travel identity: deep forest ink, warm ivory paper, reserved
+emerald action colour, and a restrained brass accent. Generous whitespace,
+editorial serif display type, and quiet shadows keep the interface closer to a
+travel journal than a booking utility. The simulated nature of RailConnect stays
+visible and must never be traded for visual polish.
 
 ---
 
@@ -37,36 +43,49 @@
 
 ---
 
-## 2. Colour palette (proposed)
+## 2. Colour palette (approved)
 
 Semantic tokens only. Components never use raw hex values.
 
-| Token | Value | Use | Contrast on white |
-| --- | --- | --- | --- |
-| `--color-bg` | `#FFFFFF` | Page background | — |
-| `--color-surface` | `#F6F7F9` | Cards, panels | — |
-| `--color-border` | `#D8DDE5` | Dividers, inputs | 1.5:1 (non-text) |
-| `--color-text` | `#14181F` | Primary text | 16.9:1 |
-| `--color-text-muted` | `#5A6472` | Secondary text | 5.6:1 |
-| `--color-primary` | `#0B5D6B` | Primary action | 7.4:1 |
-| `--color-primary-hover` | `#084A55` | Hover | 9.1:1 |
-| `--color-success` | `#1B6B3A` | Confirmed | 6.4:1 |
-| `--color-warning` | `#8A5A00` | Hold expiring | 5.9:1 |
-| `--color-danger` | `#A32020` | Errors, cancel | 7.1:1 |
-| `--color-info` | `#1F4E8C` | Informational | 7.9:1 |
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-brand` | `#0B3026` | Navigation, footers, primary brand surfaces |
+| `--color-action` | `#116B49` | Default buttons and primary actions |
+| `--color-emerald` | `#16845B` | Hover, focus rings, success, active states |
+| `--color-accent` | `#E6B65C` | Brass accent, highlights, selected marks |
+| `--color-canvas` | `#F7F5EF` | Page background (warm ivory) |
+| `--color-surface` | `#FFFFFF` | Cards, panels, popovers |
+| `--color-ink` | `#14251F` | Primary text |
+| `--color-ink-muted` | `#52645C` | Secondary text, metadata |
+| `--color-surface-secondary` | `#E5EFE8` | Muted panels, hover surfaces |
+| `--color-hairline` | `#D5DED7` | Borders, dividers, inputs |
+
+shadcn/ui aliases map onto these tokens: `background`, `foreground`, `card`,
+`popover`, `primary`, `secondary`, `muted`, `accent`, `border`, `input`, `ring`,
+and the sidebar/chart groups. `primary` is the deep brand forest; the default
+button maps to `action`. Status colours remain separate from the brand palette.
 
 **Rules.** Text meets 4.5:1 at body size and 3:1 at large size. Status is never
 conveyed by colour alone — every status has a label and an icon. Dark mode is
-**not** in the MVP.
+**not** in the MVP; a deep-forest dark variant exists in CSS but is not a
+supported product surface.
 
 ---
 
-## 3. Typography (proposed)
+## 3. Typography (approved)
+
+| Token | Family | Use |
+| --- | --- | --- |
+| `--font-display` | Playfair Display | Marketing and hero headings |
+| `--font-heading` | Manrope | Page headings and section titles |
+| `--font-sans` | Inter | Body copy, navigation, forms |
+| `--font-mono` | JetBrains Mono | PNRs, seat identifiers, tabular codes |
+
+The type scale below is applied through Tailwind's default `text-*` utilities.
+Headings use tighter tracking and balanced wrapping.
 
 | Token | Value |
 | --- | --- |
-| `--font-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` |
-| `--font-mono` | `ui-monospace, "Cascadia Code", Consolas, monospace` |
 | `--text-xs` | `0.75rem / 1rem` |
 | `--text-sm` | `0.875rem / 1.25rem` |
 | `--text-base` | `1rem / 1.5rem` |
@@ -80,7 +99,7 @@ Latin-only font stack. PNRs and seat labels use `--font-mono` for legibility.
 
 ---
 
-## 4. Spacing and layout
+## 4. Spacing, radius, and layout
 
 | Token | Value |
 | --- | --- |
@@ -88,12 +107,16 @@ Latin-only font stack. PNRs and seat labels use `--font-mono` for legibility.
 | `--radius-sm` | `6px` |
 | `--radius-md` | `10px` |
 | `--radius-lg` | `16px` |
-| `--shadow-sm` | `0 1px 2px rgb(0 0 0 / 0.06)` |
-| `--shadow-md` | `0 4px 12px rgb(0 0 0 / 0.08)` |
-| `--container` | `72rem` |
-| `--measure` | `68ch` |
+| `--radius-xl` | `24px` |
+| `--shadow-soft` | `0 1px 2px rgb(11 48 38 / 0.04), 0 12px 32px -16px rgb(11 48 38 / 0.16)` |
+| `--shadow-card` | `0 1px 2px rgb(11 48 38 / 0.05), 0 20px 50px -32px rgb(11 48 38 / 0.2)` |
+| `--shadow-float` | `0 24px 60px -28px rgb(11 48 38 / 0.28)` |
+| `--container-content` | `90rem` (1440px) |
+| `--container-measure` | `68ch` |
 
-Spacing is applied through Tailwind theme tokens, not arbitrary values.
+Use the `page-shell` utility for the centred 1440px content frame with responsive
+inline padding. Spacing is applied through Tailwind theme tokens, not arbitrary
+values. Shadows stay subtle and green-tinted, never neutral grey or heavy blur.
 
 ---
 
@@ -118,10 +141,12 @@ Mobile-first. The seat map has a **table/list alternative** at every breakpoint
 
 | Variant | Use | Rules |
 | --- | --- | --- |
-| `primary` | One per view; the main action | Never two primaries side by side |
-| `secondary` | Alternative action | Outline |
+| `default` (action) | One per view; the main action | Emerald action fill, brass-tinged focus ring |
+| `brand` | Navigational or brand-level action | Deep forest fill; never alongside a default action |
+| `secondary` | Alternative action | Secondary green surface |
+| `outline` | Low-emphasis action | Hairline border on ivory or white |
 | `ghost` | Tertiary, in-table actions | No border |
-| `danger` | Destructive, irreversible | Requires a confirmation dialog |
+| `destructive` | Destructive, irreversible | Requires a confirmation dialog |
 | `link` | Navigation styled as text | Underlined on hover and focus |
 
 All buttons: minimum 44×44 px touch target, visible focus ring, `disabled` state
@@ -153,6 +178,25 @@ with an accessible reason, and a loading state that keeps the width stable.
 - Money is right-aligned, tabular figures, `৳` prefix.
 - Times show `Asia/Dhaka` with an explicit date when the journey crosses midnight.
 - Status badges combine icon, label, and colour.
+
+### 6.5 Motion
+
+Animation is reserved for one deliberate page-load moment and for feedback that
+answers a user action. It is never required to understand the interface.
+
+| Utility | Treatment | Use |
+| --- | --- | --- |
+| `animate-enter` | Fade and rise 8px, 420ms | First paint of a page header or primary panel |
+| `animate-rise` | Fade, rise 16px, scale 0.99, 560ms | A single hero or confirmation reveal |
+| `animate-fade` | Opacity, 320ms | Dialogs, banners, inline notices |
+| `animate-glide` | Fade and slide 8px horizontally, 480ms | Drawers and side panels |
+| `animate-pulse-soft` | Opacity pulse, 2400ms | Live hold countdown or background sync |
+
+`tw-animate-css` remains available for shadcn primitives. Do not animate every
+section, every card, or every list item. Inline transitions use
+`transition-colors`, `transition-shadow`, or `transition-transform` with a
+150–250ms duration. The global reduced-motion rule collapses animation and
+transition durations to `0.01ms` and disables smooth scrolling.
 
 ---
 
@@ -405,9 +449,8 @@ re-exported wholesale). Icons from Lucide React only.
 
 | Task | Status | Owner |
 | --- | --- | --- |
-| High-fidelity visual design | **Not started** | Human designer or owner |
+| High-fidelity page compositions | **Not started** | Human designer or owner |
 | Logo asset production | **Not started** | Owner |
-| Final colour and type approval | **Not started** | Owner |
 | Bengali localisation review | Deferred (`OQ-011`) | Owner |
 | Usability testing with 5 participants | **Not started** | Owner |
 | Accessibility audit with a screen reader | **Not started** | Owner |
