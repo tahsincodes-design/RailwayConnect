@@ -1,7 +1,11 @@
 import type { Metadata } from "next"
 import { Info } from "lucide-react"
 
+import { ExploreBangladesh } from "@/components/home/explore-bangladesh"
 import { Hero } from "@/components/home/hero"
+import { PopularRoutes } from "@/components/home/popular-routes"
+import { RailwayExperience } from "@/components/home/railway-experience"
+import { ServiceHighlights } from "@/components/home/service-highlights"
 import { TrainSearch } from "@/components/home/train-search"
 
 export const metadata: Metadata = {
@@ -43,6 +47,11 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <ServiceHighlights />
+      <PopularRoutes />
+      <ExploreBangladesh />
+      <RailwayExperience />
     </>
   )
 }

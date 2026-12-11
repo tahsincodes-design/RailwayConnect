@@ -19,4 +19,7 @@ export const DEMO_STATIONS: Station[] = [
   { id: "demo-feni", code: "FENI", name: "Feni" },
   { id: "demo-ctg", code: "CTG", name: "Chattogram" },
   { id: "demo-sylt", code: "SYLT", name: "Sylhet" },
+  { id: "demo-rjsh", code: "RJSH", name: "Rajshahi" },
+  { id: "demo-klna", code: "KLNA", name: "Khulna" },
+  { id: "demo-cxbz", code: "CXBZ", name: "Cox's Bazar" },
 ]
