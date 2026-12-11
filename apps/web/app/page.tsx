@@ -1,19 +1,48 @@
-import { Button } from "@/components/ui/button"
+import type { Metadata } from "next"
+import { Info } from "lucide-react"
+
+import { Hero } from "@/components/home/hero"
+import { TrainSearch } from "@/components/home/train-search"
+
+export const metadata: Metadata = {
+  title: "RailConnect — Every journey. A new story.",
+  description:
+    "Explore a simulated railway booking experience for Bangladesh. Search journeys, compare seat classes, and see how booking works.",
+}
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
+    <>
+      <div className="border-b border-hairline/70 bg-surface-secondary/60">
+        <div className="page-shell">
+          <p className="flex items-start justify-center gap-2 py-2.5 text-center text-xs leading-relaxed text-ink-muted">
+            <Info
+              aria-hidden="true"
+              className="mt-0.5 size-3.5 shrink-0 text-action"
+            />
+            <span>
+              <span className="font-medium text-primary">
+                Simulated service.
+              </span>{" "}
+              Not affiliated with Bangladesh Railway. No official tickets are
+              sold.
+            </span>
+          </p>
         </div>
       </div>
-    </div>
+
+      <Hero />
+
+      <section
+        aria-labelledby="train-search-heading"
+        className="relative z-10 -mt-10 pb-20 sm:-mt-12 lg:-mt-16 lg:pb-28"
+      >
+        <div className="page-shell">
+          <div className="mx-auto w-full max-w-6xl animate-rise [animation-delay:320ms]">
+            <TrainSearch />
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

@@ -449,10 +449,35 @@ re-exported wholesale). Icons from Lucide React only.
 
 | Task | Status | Owner |
 | --- | --- | --- |
-| High-fidelity page compositions | **Not started** | Human designer or owner |
+| High-fidelity page compositions | Home hero and search implemented; remaining pages **not started** | Human designer or owner |
 | Logo asset production | **Not started** | Owner |
 | Bengali localisation review | Deferred (`OQ-011`) | Owner |
 | Usability testing with 5 participants | **Not started** | Owner |
 | Accessibility audit with a screen reader | **Not started** | Owner |
 
 These are recorded so the readiness report does not overstate UI completeness.
+
+---
+
+## 16. Implemented homepage composition (2026-12-11)
+
+The public homepage is the first high-fidelity composition built with the
+Emerald Premium Transit tokens.
+
+| Area | Implemented behaviour |
+| --- | --- |
+| Hero | Editorial split layout, Playfair Display headline, forest/ivory palette, restrained gold frame, locally hosted station photograph |
+| Motion | Staggered text rise, one image reveal, one search-card fade-up, animated station swap; `prefers-reduced-motion` removes delays and durations |
+| Station fields | Accessible combobox with typed filtering, `listbox`/`option` semantics, arrow-key navigation, Enter selection, Escape close, and visible focus |
+| Search contract | Hands off to approved `/search?from=&to=&date=&class=`; `API-SRC-01` defines no passenger-count parameter, so no passenger field is shown |
+| Honesty | Site-wide simulated-service notice, a visible "Demo data" badge, and helper text state that stations and live availability are not connected |
+
+**Temporary data.** `apps/web/lib/demo-stations.ts` provides five illustrative
+stations (`DHKA`, `CUMI`, `FENI`, `CTG`, `SYLT`) shaped like `API-CAT-01`. It
+must be replaced by the catalog API before the search milestone is called
+functional. The form does not claim to return results; `/search` is not built in
+this milestone.
+
+**Photography.** `apps/web/public/images/hero-station.jpg` is used under the
+Unsplash License. Source and credit: [`ATTRIBUTION.md`](../../apps/web/public/images/ATTRIBUTION.md).
+The image is illustrative and does not depict a Bangladesh Railway service.
