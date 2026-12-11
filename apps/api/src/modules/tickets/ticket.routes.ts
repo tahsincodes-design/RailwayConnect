@@ -12,7 +12,7 @@
  *
  * HTTP surface (mount point: apps/api/src/http/router.ts, planned)
  *   GET  /bookings/{id}/ticket | session + owner                    | API-TKT-01
- *   POST /tickets/verify       | session + RAILWAY_OPERATOR/ADMIN   | API-TKT-02 | 120/min/operator
+ *   POST /tickets/verify       | session + OPERATOR/ADMIN   | API-TKT-02 | 120/min/operator
  *
  * Notes
  *   - The download route is owner-scoped; the verify route is role-scoped and

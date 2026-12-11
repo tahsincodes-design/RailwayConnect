@@ -126,7 +126,7 @@ this repository.
 | 17 | Tickets | `tickets` (direct) | One-to-one |
 | 18 | Refunds | `refunds` (direct) | One-to-one |
 | 19 | Notifications | `notifications` (direct) | Contract paths sit under `/users/me/notifications`; the module owns the table and the handler |
-| 20 | Operators | **not a module** | `RAILWAY_OPERATOR` is a role. Its surface is the `/admin/*` prefix on owning modules (§6) |
+| 20 | Operators | **not a module** | `OPERATOR` is a role. Its surface is the `/admin/*` prefix on owning modules (§6) |
 | 21 | Administrators | `admin` (**renamed**) | Administrative dashboard and configuration only; the rest of the admin surface stays with owning modules |
 | 22 | Analytics | `analytics` (direct name; read-only projection) | One endpoint, no tables, no writes |
 | 23 | Audit logs | `audit` (**renamed**) | Append-only writer called by other services, plus the administrator read |
@@ -259,7 +259,7 @@ Rules:
 1. A module must not read or write another module's tables to serve an
    admin-prefixed route. Cross-module reads go through the owning module's
    service interface (`AGENTS.md` §6.3).
-2. `RAILWAY_OPERATOR` is a role, not a module. Operator-facing capability is
+2. `OPERATOR` is a role, not a module. Operator-facing capability is
    expressed as the role requirement on the owning module's route, per the
    permission matrix in `docs/03-user-roles-and-permissions.md` §2.
 3. The `/admin` prefix carries the stricter role requirement; it is not itself

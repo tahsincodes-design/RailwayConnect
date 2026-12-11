@@ -7,7 +7,7 @@ repository. Read it before inspecting, planning, or changing anything. When a
 request conflicts with this document, stop and ask for clarification instead of
 guessing.
 
-- **Last updated:** 2026-12-06
+- **Last updated:** 2026-12-12
 - **Current milestone:** 01 - Project instructions and documentation foundation
 - **Repository state:** documentation only; no application code, dependencies, or database yet
 
@@ -145,8 +145,8 @@ documentation at installation time; never invent a version.
 | Role | Purpose | Key permissions |
 | --- | --- | --- |
 | `PASSENGER` | Public customer | Search, book, pay, view and manage own bookings |
-| `RAILWAY_OPERATOR` | Operational staff | Manage schedules, trips, trains, seat inventory, and operational views within assigned scope |
-| `ADMINISTRATOR` | Platform administration | User and role management, system configuration, audit access, full oversight |
+| `OPERATOR` | Operational staff | Manage schedules, trips, trains, seat inventory, and operational views within assigned scope |
+| `ADMIN` | Platform administration | User and role management, system configuration, audit access, full oversight |
 
 Rules:
 

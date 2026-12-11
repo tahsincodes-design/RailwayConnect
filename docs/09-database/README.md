@@ -5,9 +5,11 @@
 - **Phase:** E1–E4 — Conceptual, logical, and physical design
 - **Related:** [`data-dictionary.md`](data-dictionary.md), [`seat-inventory.md`](seat-inventory.md), [`trains-schema.md`](trains-schema.md), [`../07-architecture/adr/ADR-0009-segment-reservation.md`](../07-architecture/adr/ADR-0009-segment-reservation.md)
 
-> Design only. No migration has been written and no database exists. Prisma
-> models will be created in the scaffold milestone; the exclusion constraint and
-> partial indexes will require reviewed raw SQL migrations.
+> The authentication foundation has been applied to the development database
+> via [`apps/api/db/migrations/0001_auth_foundation.sql`](../../apps/api/db/migrations/0001_auth_foundation.sql).
+> The rest of this document remains the design target; those tables have not
+> been created. Prisma models, the exclusion constraint, and partial indexes
+> still require reviewed raw SQL migrations when their milestones begin.
 
 ---
 
@@ -272,16 +274,23 @@ one-to-many, `||--|{` is one-to-one-or-more.
 
 ## 4. Authentication tables
 
-Better Auth owns `user`, `session`, `account`, and `verification`. Their exact
-column set is **version-dependent** and must be generated from the installed
-Better Auth version during the scaffold milestone, not copied from memory. The
-ERD above shows only the fields the application reads.
+Better Auth owns `user`, `session`, `account`, and `verification`. The applied
+schema was generated from **Better Auth 1.7.30** and is created by
+[`apps/api/db/migrations/0001_auth_foundation.sql`](../../apps/api/db/migrations/0001_auth_foundation.sql).
+The ERD above shows only the fields the application reads. Better Auth must be
+configured with `advanced.database.generateId: "uuid"` to match the UUID columns
+and use the database's `gen_random_uuid()` default.
 
 `user_profiles` is the application's own table, keyed by `user_id`:
 
 - It holds `role`, `status`, `phone`, and timestamps.
 - It is created in the same transaction as the account.
 - It is the **only** source of the role used in authorization decisions.
+- Its role enum is `PASSENGER`, `OPERATOR`, `ADMIN`, defaulting to `PASSENGER`.
+- A trigger creates a `PASSENGER`/`ACTIVE` profile for every new Better Auth
+  user and rejects role or status updates unless an audited administrative
+  transaction sets `SET LOCAL railconnect.role_change_authorized = 'on'`.
+  Operational details: [`apps/api/db/README.md`](../../apps/api/db/README.md).
 
 This split keeps Better Auth upgradable without a migration on the application
 profile, and keeps authorization data in a table the application controls.
@@ -299,7 +308,7 @@ explicitly. `OQ-023` covers the broader traceability question.
 - Foreign keys are explicit and named.
 - `ON DELETE RESTRICT` on every financial and booking relationship.
 - `ON DELETE CASCADE` only for purely dependent rows with no audit value
-  (`session`, `verification`).
+  (`session`, `account`, `user_profiles`).
 - No cascade from `bookings`, `payments`, `refunds`, `tickets`, or
   `audit_logs`.
 
@@ -308,6 +317,8 @@ explicitly. `OQ-023` covers the broader traceability question.
 | Table | Constraint | Purpose |
 | --- | --- | --- |
 | `user` | `UNIQUE(email)` | One account per email (Better Auth) |
+| `session` | `UNIQUE(token)` | Session lookup and revocation |
+| `account` | `UNIQUE(providerId, accountId)` | One external identity per provider |
 | `user_profiles` | `PRIMARY KEY(user_id)` | One profile per account |
 | `stations` | `UNIQUE(code)` | Stable station code |
 | `trains` | `UNIQUE(train_number)` | Stable train number |
@@ -408,6 +419,13 @@ Snapshots are **immutable after the fact**. No process updates them.
 
 | Index | Table | Query it serves |
 | --- | --- | --- |
+| `(userId)` | `session` | Session-to-user lookup |
+| `(expiresAt)` | `session` | Session expiry cleanup |
+| `(userId)` | `account` | Accounts linked to a user |
+| `(providerId, accountId)` unique | `account` | External identity lookup |
+| `(identifier)` | `verification` | Verification/reset lookup |
+| `(expiresAt)` | `verification` | Verification expiry cleanup |
+| `(role)`, `(status)` | `user_profiles` | Administrative filters and counts |
 | `(trip_id, seat_id)` GiST exclusion | `seat_allocations` | Overlap check and availability |
 | `(trip_id, status)` | `seat_allocations` | Expiry sweeps, trip occupancy |
 | `(expires_at) WHERE status='HELD'` | `seat_allocations` | Stale-hold release |

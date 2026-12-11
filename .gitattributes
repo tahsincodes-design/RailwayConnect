@@ -1,0 +1,3 @@
+# Keep SQL migrations byte-stable across platforms. The migration runner
+# records a SHA-256 checksum over LF-normalized file content.
+*.sql text eol=lf

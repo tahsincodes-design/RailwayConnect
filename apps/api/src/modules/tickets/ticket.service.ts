@@ -11,7 +11,7 @@
  *
  * HTTP surface (declared in apps/api/src/http/router.ts, planned)
  *   GET  /bookings/{id}/ticket | owner                  | API-TKT-01
- *   POST /tickets/verify       | OPERATOR/ADMINISTRATOR | API-TKT-02
+ *   POST /tickets/verify       | OPERATOR/ADMIN | API-TKT-02
  *
  * Business rules
  *   - A ticket exists only for a booking in CONFIRMED state. Any other state is
@@ -20,7 +20,7 @@
  *   - Ticket validity is derived from the live booking and trip status, not from
  *     a cached copy.
  *   - Download requires ownership. A foreign booking is reported as 404.
- *   - Verification is restricted to RAILWAY_OPERATOR and ADMINISTRATOR.
+ *   - Verification is restricted to OPERATOR and ADMIN.
  *   - A ticket token identifies a ticket and grants no access to data. Ownership
  *     is re-checked for download regardless of the token.
  *   - Issuing and verifying must be auditable to the extent the audit vocabulary

@@ -24,7 +24,7 @@ Status values: `NOT RUN`, `PASS`, `FAIL`, `N/A`.
 | `ST-AUTH-05` | Logout revokes the session server-side | Reuse the old cookie after logout | NOT RUN |
 | `ST-AUTH-06` | Disabling a user invalidates live sessions | Disable, then request a protected route | NOT RUN |
 | `ST-AUTH-07` | Login errors do not reveal whether an account exists | Compare responses for unknown vs wrong password | NOT RUN |
-| `ST-AUTH-08` | Registration rejects a client-supplied role | Send `role: "ADMINISTRATOR"` | NOT RUN |
+| `ST-AUTH-08` | Registration rejects a client-supplied role | Send `role: "ADMIN"` | NOT RUN |
 | `ST-AUTH-09` | Password length bounds are enforced | Submit 11 and 129 characters | NOT RUN |
 | `ST-AUTH-10` | Session has an absolute expiry | Inspect the session row | NOT RUN |
 

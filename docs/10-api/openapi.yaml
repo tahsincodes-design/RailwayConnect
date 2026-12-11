@@ -1635,7 +1635,7 @@ components:
   schemas:
     Role:
       type: string
-      enum: [PASSENGER, RAILWAY_OPERATOR, ADMINISTRATOR]
+      enum: [PASSENGER, OPERATOR, ADMIN]
     TravelClass:
       type: string
       enum: [SHOVON, SNIGDHA, AC_BERTH, AC_SEAT, FIRST_CLASS]

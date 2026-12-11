@@ -1,13 +1,15 @@
 # Data Dictionary
 
 - **Status:** Approved
-- **Last updated:** 2026-12-06
+- **Last updated:** 2026-12-12
 - **Phase:** E3 — Data dictionary
 - **Related:** [`README.md`](README.md), [`seat-inventory.md`](seat-inventory.md)
 
 > Every proposed application table, its columns, types, nullability, defaults,
-> keys, and validation rules. No table has been created; this is the target
-> schema for the scaffold milestone.
+> keys, and validation rules. The authentication foundation (`user`, `session`,
+> `account`, `verification`, `user_profiles`) is implemented by
+> [`apps/api/db/migrations/0001_auth_foundation.sql`](../../apps/api/db/migrations/0001_auth_foundation.sql).
+> All other tables remain the target schema for their milestones.
 >
 > **Conventions.** `uuid` = `uuid` with `gen_random_uuid()`. `timestamptz` =
 > `timestamp with time zone`, UTC. `minor` = integer poisha. `enum(...)` = a
@@ -21,8 +23,11 @@
 ### 1.1 Better Auth tables
 
 `user`, `session`, `account`, and `verification` are **owned by Better Auth**.
-Their columns are version-dependent and must be generated from the installed
-version, not hand-written. The application reads only:
+Their columns are version-dependent. The applied schema was generated from
+Better Auth **1.7.30** and is created by
+[`apps/api/db/migrations/0001_auth_foundation.sql`](../../apps/api/db/migrations/0001_auth_foundation.sql).
+Better Auth must be configured with `advanced.database.generateId: "uuid"` so
+its generated IDs match the UUID columns. The application reads only:
 
 | Table | Fields the application reads | Notes |
 | --- | --- | --- |
@@ -41,16 +46,19 @@ Purpose: application profile and the **authoritative role**.
 | Column | Type | Null | Default | Key | Description |
 | --- | --- | --- | --- | --- | --- |
 | `user_id` | `uuid` | no | — | PK, FK → `user(id)` | One profile per account |
-| `role` | `enum(PASSENGER, RAILWAY_OPERATOR, ADMINISTRATOR)` | no | `'PASSENGER'` | — | Read on every authorization decision |
+| `role` | `enum(PASSENGER, OPERATOR, ADMIN)` | no | `'PASSENGER'` | — | Read on every authorization decision |
 | `status` | `enum(ACTIVE, DISABLED)` | no | `'ACTIVE'` | — | Disabled accounts cannot authenticate |
 | `phone` | `text` | yes | `null` | — | Optional; 7–20 chars, digits and `+ -` only |
 | `created_at` | `timestamptz` | no | `now()` | — | |
 | `updated_at` | `timestamptz` | no | `now()` | — | |
 
 **Rules.** Role is never accepted from a client. Public registration always
-inserts `PASSENGER`. A change to `role` or `status` writes an `audit_logs` row in
-the same transaction. The last active administrator cannot be demoted or
-disabled (`BR-AUTH-003`).
+inserts `PASSENGER`. The database default is `'PASSENGER'`, and the migration's
+guard trigger forces `PASSENGER`/`ACTIVE` on inserts that do not come from the
+audited administrative path. A change to `role` or `status` writes an
+`audit_logs` row in the same transaction and must run with
+`SET LOCAL railconnect.role_change_authorized = 'on'`. The last active
+administrator cannot be demoted or disabled (`BR-AUTH-003`).
 
 **Example.** `{ user_id: "8f14…", role: "PASSENGER", status: "ACTIVE", phone: "+8801700000000" }`
 

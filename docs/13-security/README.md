@@ -52,8 +52,11 @@ limitation, not hidden.
 
 ### 3.1 Model
 
-Three roles: `PASSENGER`, `RAILWAY_OPERATOR`, `ADMINISTRATOR`. Role is stored in
-`user_profiles` and read from the database on **every** request.
+Three roles: `PASSENGER`, `OPERATOR`, `ADMIN`. Role is stored in
+`user_profiles` and read from the database on **every** request. The database
+defaults new profiles to `PASSENGER` and rejects role or status changes outside
+the audited administrative path; see
+[`apps/api/db/README.md`](../../apps/api/db/README.md).
 
 ### 3.2 Enforcement order
 

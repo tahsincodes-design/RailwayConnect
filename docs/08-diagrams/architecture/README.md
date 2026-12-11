@@ -41,8 +41,8 @@ flowchart TB
     subgraph People["Human actors"]
         V["Public Visitor<br/>unauthenticated"]
         P["Passenger<br/>PASSENGER"]
-        O["Railway Operator<br/>RAILWAY_OPERATOR"]
-        A["Administrator<br/>ADMINISTRATOR"]
+        O["Railway Operator<br/>OPERATOR"]
+        A["Administrator<br/>ADMIN"]
     end
 
     subgraph RC["RailConnect system boundary"]

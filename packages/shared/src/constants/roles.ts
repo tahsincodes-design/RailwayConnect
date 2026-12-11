@@ -10,8 +10,10 @@
  *   Declare exactly the three roles in the access model:
  *
  *     PASSENGER          public customer; books, pays, manages own bookings
- *     RAILWAY_OPERATOR   operational staff; schedules, trips, inventory
- *     ADMINISTRATOR      platform administration; users, config, audit
+ *     OPERATOR           operational staff; schedules, trips, inventory
+ *     ADMIN              platform administration; users, config, audit
+ *
+ *   These exact labels are the database enum values in public.user_role.
  *
  * Depends on
  *   nothing

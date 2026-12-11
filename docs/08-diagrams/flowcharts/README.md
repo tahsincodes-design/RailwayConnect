@@ -110,8 +110,8 @@ audited.
 flowchart TD
     S(["Authenticated user opens dashboard"]) --> R{"Role?"}
     R -->|PASSENGER| P["Passenger dashboard<br/>own bookings and tickets"]
-    R -->|RAILWAY_OPERATOR| O["Operator dashboard<br/>catalog, trips, manifests"]
-    R -->|ADMINISTRATOR| A["Administrator dashboard<br/>users, policy, audit"]
+    R -->|OPERATOR| O["Operator dashboard<br/>catalog, trips, manifests"]
+    R -->|ADMIN| A["Administrator dashboard<br/>users, policy, audit"]
     R -->|unknown| X["403 + audit"]
     P --> PCHK{"Ownership filter applied<br/>server-side?"}
     O --> OCHK{"Operator scope applied?"}
@@ -715,7 +715,7 @@ sandbox failure flags for review.
 
 ```mermaid
 flowchart TD
-    S(["Operator submits train"]) --> A{"Role RAILWAY_OPERATOR<br/>or ADMINISTRATOR?"}
+    S(["Operator submits train"]) --> A{"Role OPERATOR<br/>or ADMIN?"}
     A -->|no| X["403"]
     A -->|yes| V{"Schema valid?"}
     V -->|no| E["400 field errors"]

@@ -28,7 +28,7 @@
  *   - return `403` where the contract requires `404` to hide existence
  *     (SEC-007); ownership failures belong to the service
  *   - be the only authorization control; the service re-checks ownership
- *   - grant a broader role implicitly, e.g. treating ADMINISTRATOR as implied
+ *   - grant a broader role implicitly, e.g. treating ADMIN as implied
  *     by OPERATOR unless the permission matrix says so
  *
  * Contract: AGENTS.md §4, §9 SEC-006/SEC-007/SEC-008;

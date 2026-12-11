@@ -490,7 +490,7 @@ CSRF-protected; it is authenticated by signature only.
 | Field | Value |
 | --- | --- |
 | Method / path | `POST /admin/payments/{id}/refund` |
-| Roles | `ADMINISTRATOR` |
+| Roles | `ADMIN` |
 | Body | `{ "reason": string, "amountMinor"?: int }` |
 | Validation | Captured payment exists; no successful refund; amount ≤ captured |
 | Success | `201` `{ "data": { "id", "amountMinor", "status" } }` |
@@ -512,7 +512,7 @@ CSRF-protected; it is authenticated by signature only.
 | Field | Value |
 | --- | --- |
 | Method / path | `POST /tickets/verify` |
-| Roles | `RAILWAY_OPERATOR`, `ADMINISTRATOR` |
+| Roles | `OPERATOR`, `ADMIN` |
 | Body | `{ "token": string }` |
 | Validation | Token format, signature, key id |
 | Success | `200` `{ "data": { "valid": true, "pnr", "passengerName", "seat", "travelDate" } }` |
@@ -529,9 +529,9 @@ CSRF-protected; it is authenticated by signature only.
 | Field | Value |
 | --- | --- |
 | Methods / paths | `GET /admin/users`, `PATCH /admin/users/{id}/role`, `PATCH /admin/users/{id}/status` |
-| Roles | `ADMINISTRATOR` |
+| Roles | `ADMIN` |
 | Query | `?role=`, `?status=`, `?q=`, `?limit`, `?cursor` |
-| Bodies | `{ "role": "RAILWAY_OPERATOR" }`, `{ "status": "DISABLED", "reason": string }` |
+| Bodies | `{ "role": "OPERATOR" }`, `{ "status": "DISABLED", "reason": string }` |
 | Validation | Role and status from allowlists; `reason` required for status changes; last-admin guard |
 | Success | `200` list; `200` updated user |
 | Errors | `400`, `401`, `403`, `404`, `409` last-admin protection |
@@ -543,7 +543,7 @@ CSRF-protected; it is authenticated by signature only.
 | Field | Value |
 | --- | --- |
 | Method / path | `GET /admin/audit` |
-| Roles | `ADMINISTRATOR` |
+| Roles | `ADMIN` |
 | Query | `?actorId`, `?action`, `?from`, `?to`, `?limit`, `?cursor` |
 | Success | `200` paginated `{ actorId, actorRole, action, targetType, targetId, outcome, occurredAt }` |
 | Errors | `400`, `401`, `403` |
@@ -555,7 +555,7 @@ CSRF-protected; it is authenticated by signature only.
 | Field | Value |
 | --- | --- |
 | Methods / paths | `GET /admin/config`, `PATCH /admin/config` |
-| Roles | `ADMINISTRATOR` |
+| Roles | `ADMIN` |
 | Body (PATCH) | `{ "seatHoldMinutes"?: 5–30, "maxSeatsPerBooking"?: 1–10, "refundTiers"?: {...} }` |
 | Validation | Bounded integers; tier percentages sum correctly; versioned write |
 | Success | `200` current config; `200` new version |
@@ -569,7 +569,7 @@ Shared contract for the 12 catalog and scheduling write endpoints:
 
 | Field | Value |
 | --- | --- |
-| Roles | `RAILWAY_OPERATOR`, `ADMINISTRATOR` |
+| Roles | `OPERATOR`, `ADMIN` |
 | Headers | `Content-Type`, session cookie |
 | Bodies | Resource-specific, validated by strict Zod schemas |
 | Common errors | `400` validation, `401`, `403`, `404`, `409 DUPLICATE`, `409 INVALID_STATE`, `422` |

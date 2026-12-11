@@ -293,8 +293,8 @@ once per service date, and once per route on that date.
 
 | Contract ID | Operation | Roles | Success |
 | --- | --- | --- | --- |
-| `API-CAT-05` | `POST /api/v1/admin/trains` | `OPERATOR`, `ADMINISTRATOR` | `201` with `Train` |
-| `API-CAT-06` | `PATCH /api/v1/admin/trains/{id}` | `OPERATOR`, `ADMINISTRATOR` | `200` with `Train` |
+| `API-CAT-05` | `POST /api/v1/admin/trains` | `OPERATOR`, `ADMIN` | `201` with `Train` |
+| `API-CAT-06` | `PATCH /api/v1/admin/trains/{id}` | `OPERATOR`, `ADMIN` | `200` with `Train` |
 
 Neither accepts or returns origin, destination, or times.
 

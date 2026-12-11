@@ -92,9 +92,9 @@
  * API-USR-02  | PATCH | /users/me                         | authenticated     | users | /me
  * API-USR-03  | GET   | /users/me/notifications           | authenticated     | notifications | /            (mount /users/me/notifications)
  * API-USR-04  | PATCH | /users/me/notifications/{id}      | authenticated     | notifications | /:id         (mount /users/me/notifications)
- * API-ADM-02  | GET   | /admin/users                      | ADMINISTRATOR     | users | /
- * API-ADM-03  | PATCH | /admin/users/{id}/role            | ADMINISTRATOR     | users | /:id/role
- * API-ADM-04  | PATCH | /admin/users/{id}/status          | ADMINISTRATOR     | users | /:id/status
+ * API-ADM-02  | GET   | /admin/users                      | ADMIN     | users | /
+ * API-ADM-03  | PATCH | /admin/users/{id}/role            | ADMIN     | users | /:id/role
+ * API-ADM-04  | PATCH | /admin/users/{id}/status          | ADMIN     | users | /:id/status
  *
  * CATALOG — stations, trains, coaches, seats, routes
  * API-CAT-01  | GET   | /stations                         | public            | stations | /            (mount /stations)
@@ -144,19 +144,19 @@
  * API-TKT-02  | POST  | /tickets/verify                   | OPERATOR/ADMIN    | tickets | /verify      (mount /tickets)
  *
  * REFUNDS — mounted at /admin
- * API-PAY-04  | POST  | /admin/payments/{id}/refund       | ADMINISTRATOR     | refunds | /payments/:id/refund
- * API-ADM-09  | GET   | /admin/refunds                    | ADMINISTRATOR     | refunds | /refunds
+ * API-PAY-04  | POST  | /admin/payments/{id}/refund       | ADMIN     | refunds | /payments/:id/refund
+ * API-ADM-09  | GET   | /admin/refunds                    | ADMIN     | refunds | /refunds
  *
  * ADMIN — mounted at /admin
  * API-ADM-01  | GET   | /admin/dashboard                  | OPERATOR/ADMIN    | admin | /dashboard
- * API-ADM-06  | GET   | /admin/config                     | ADMINISTRATOR     | admin | /config
- * API-ADM-07  | PATCH | /admin/config                     | ADMINISTRATOR     | admin | /config
+ * API-ADM-06  | GET   | /admin/config                     | ADMIN     | admin | /config
+ * API-ADM-07  | PATCH | /admin/config                     | ADMIN     | admin | /config
  *
  * ANALYTICS — mounted at /admin/analytics
- * API-ADM-10  | GET   | /admin/analytics/summary          | ADMINISTRATOR     | analytics | /summary
+ * API-ADM-10  | GET   | /admin/analytics/summary          | ADMIN     | analytics | /summary
  *
  * AUDIT — mounted at /admin/audit
- * API-ADM-05  | GET   | /admin/audit                      | ADMINISTRATOR     | audit | /
+ * API-ADM-05  | GET   | /admin/audit                      | ADMIN     | audit | /
  *
  * FARES — no mount. Pure calculation module.
  *
