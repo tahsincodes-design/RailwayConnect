@@ -176,6 +176,11 @@
  *     its module, schema, and service exist would create a route that cannot
  *     satisfy the contract, so mounting waits for the scaffold milestone.
  *
+ * 3.1a The auth router is an exception: it is mounted early in
+ *      apps/api/src/app.ts at `/api/v1/auth`, before the global JSON parser, so
+ *      Better Auth's native handler can read the raw request stream. It must
+ *      not be mounted again here.
+ *
  * 3.2 `/webhooks/payment` is authenticated by HMAC signature, not a session
  *     cookie. It is therefore exempt from CSRF and CORS, and must be reachable
  *     before the CSRF origin check runs for cookie-authenticated state

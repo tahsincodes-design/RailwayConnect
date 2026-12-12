@@ -373,6 +373,7 @@ while its documents contradict the code.
 
 - [`../AGENTS.md`](../AGENTS.md) — engineering rules and agent workflow
 - [`../.gitignore`](../.gitignore) — ignored secrets, dependencies, and artifacts
-- [`../.env.example`](../.env.example) — empty environment variable template
+- [`../apps/api/.env.example`](../apps/api/.env.example) — empty API environment template
+- [`../apps/web/.env.example`](../apps/web/.env.example) — empty web environment template
 - [`PROGRESS.md`](PROGRESS.md) — milestone record
 - [`17-pre-code-review/readiness-report.md`](17-pre-code-review/readiness-report.md) — current readiness

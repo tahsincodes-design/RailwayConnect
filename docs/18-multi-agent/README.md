@@ -240,7 +240,7 @@ Per-agent overrides:
 | `quality/performance-engineer` | **deny** | project rules | deny |
 | `quality/test-engineer` | `tests/**`, `e2e/**`, `apps/**/__tests__/**`, `**/*.test.ts`, `**/*.spec.ts`, `docs/14-testing/**`, test configs | project rules | deny |
 | `quality/debugging-engineer` | `apps/**`, `packages/**` | project rules | deny |
-| `operations/devops-engineer` | `.github/**`, `scripts/**`, `docs/15-infrastructure/**`, root build configs, `.env.example`, `.gitignore` | project rules | deny |
+| `operations/devops-engineer` | `.github/**`, `scripts/**`, `docs/15-infrastructure/**`, root build configs, `.env.example` files, `.gitignore` | project rules | deny |
 | `operations/documentation-engineer` | `docs/**`, `README.md`, `AGENTS.md` | project rules | deny |
 | `operations/project-manager` | `docs/16-project-management/**`, `docs/PROGRESS.md` | project rules | deny |
 

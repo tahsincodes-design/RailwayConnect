@@ -1,19 +1,22 @@
 /**
- * auth.routes.ts — Auth module — ROUTES (PLACEHOLDER)
+ * auth.routes.ts — Auth module — ROUTES
  *
  * Layer:    routes
  * Module:   auth
- * Status:   Placeholder. Comments only. No executable code, no exports.
- * Owner:    development/backend-engineer
- * Naming:   `routes` here = railway route master data (table `routes`). Express
- *           router assembly lives in `apps/api/src/http/router.ts`.
+ * Status:   Implemented (M04 — email/password authentication foundation)
+ * Owner:    development/authentication-engineer
  *
  * Responsibility
- *   Declares the auth Express router and delegates each request to the auth
- *   controller. Registration is application-owned; login, logout, and session
- *   resolution are thin proxies to Better Auth behind the same router.
+ *   Declares the application-owned auth router for the four documented
+ *   endpoints. Registration, login, logout, and session resolution all delegate
+ *   to auth.controller.ts; Better Auth's own native endpoints stay available
+ *   beside this router under the same base path.
  *
- * HTTP surface (declared in apps/api/src/http/router.ts)
+ *   The JSON parser is scoped to this router only. The global parser in app.ts
+ *   runs after Better Auth's raw-body handler, so it cannot consume the stream
+ *   that Better Auth needs.
+ *
+ * HTTP surface (mounted early in apps/api/src/app.ts)
  *   POST /auth/register | public        | API-AUTH-01
  *   POST /auth/login    | public        | API-AUTH-02
  *   POST /auth/logout   | authenticated | API-AUTH-03
@@ -24,13 +27,26 @@
  *   OQ-010 and must not appear on this router.
  *
  * Depends on
- *   auth.controller.ts, session-resolution middleware, rate-limit middleware
+ *   auth.controller.ts
  *
  * Must not
  *   - validate input, hold business rules, or touch the database
- *   - mount itself; mounting is centralised in apps/api/src/http/router.ts
+ *   - mount itself; mounting is centralised in apps/api/src/app.ts
  *
  * Rules: BR-AUTH-001, BR-AUTH-008, SEC-005, SEC-010, SEC-011
  * Contract: docs/10-api/README.md §2, §3 (API-AUTH-01..04)
  * Registry: docs/10-api/endpoint-registry.md
  */
+
+import { Router, json } from "express";
+
+import * as authController from "./auth.controller.ts";
+
+export const authRouter: Router = Router();
+
+const authJsonBody = json({ limit: "10kb", strict: true });
+
+authRouter.post("/register", authJsonBody, authController.register);
+authRouter.post("/login", authJsonBody, authController.login);
+authRouter.post("/logout", authController.logout);
+authRouter.get("/session", authController.session);

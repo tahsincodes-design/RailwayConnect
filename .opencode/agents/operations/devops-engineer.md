@@ -15,7 +15,7 @@ permissions:
   - { action: "edit", resource: "playwright.config.ts", effect: "allow" }
   - { action: "edit", resource: "render.yaml", effect: "allow" }
   - { action: "edit", resource: "vercel.json", effect: "allow" }
-  - { action: "edit", resource: ".env.example", effect: "allow" }
+  - { action: "edit", resource: "**/.env.example", effect: "allow" }
   - { action: "edit", resource: ".gitignore", effect: "allow" }
   - { action: "subagent", resource: "*", effect: "deny" }
 ---

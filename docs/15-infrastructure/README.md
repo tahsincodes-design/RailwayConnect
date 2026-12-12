@@ -78,8 +78,10 @@ flowchart TB
 
 ## 3. Configuration
 
-All configuration comes from environment variables. `.env.example` holds empty
-placeholders only (`SEC-004`).
+All configuration comes from environment variables. Each app owns its
+environment files: `apps/api/.env` and `apps/web/.env` are local and ignored by
+Git, and their adjacent `.env.example` files hold empty placeholders only
+(`SEC-004`).
 
 | Variable | Scope | Secret | Notes |
 | --- | --- | --- | --- |
@@ -87,11 +89,18 @@ placeholders only (`SEC-004`).
 | `APP_NAME` | API, web | No | `RailConnect` |
 | `APP_BASE_URL` | API | No | Public API origin |
 | `WEB_ORIGIN` | API | No | Public web origin, used for CORS |
-| `NEXT_PUBLIC_API_BASE_URL` | Web | No | Safe to ship |
+| `NEXT_PUBLIC_AUTH_URL` | Web | No | Public API origin for the auth client |
+| `NEXT_PUBLIC_API_URL` | Web | No | Versioned API URL |
+| `NEXT_PUBLIC_API_BASE_URL` | Web | No | Documented alias, safe to ship |
 | `API_PORT` | API | No | Local only |
 | `CORS_ALLOWED_ORIGINS` | API | No | Comma-separated allowlist |
-| `DATABASE_URL` | API | **Yes** | Pooled runtime connection |
-| `DIRECT_URL` | API, migrations | **Yes** | Direct connection for migrations |
+| `DB_HOST` | API | No | Current pg pool host |
+| `DB_PORT` | API | No | Current pg pool port |
+| `DB_USER` | API | No | Current pg pool user |
+| `DB_PASSWORD` | API | **Yes** | Current pg pool password |
+| `DB_NAME` | API | No | Current pg pool database |
+| `DATABASE_URL` | API | **Yes** | Reserved for the Prisma/Neon migration path |
+| `DIRECT_URL` | API, migrations | **Yes** | Reserved for direct migrations |
 | `BETTER_AUTH_SECRET` | API | **Yes** | Rotatable |
 | `BETTER_AUTH_URL` | API | No | Auth base URL |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | API | No | Explicit list |

@@ -1,3 +1,5 @@
+import { getServerUser } from "@/lib/auth-server"
+
 export type NavbarUser = {
   name: string
   email: string
@@ -11,11 +13,21 @@ export type NavbarSession = {
 /**
  * Session integration point for the navbar.
  *
- * Better Auth is not part of the current frontend milestone. Replace this
- * implementation with the approved server-side session lookup when the
- * authentication milestone lands. The navbar only consumes this shape, so the
- * UI does not need to change.
+ * The server resolves the principal from the Express auth API using the
+ * incoming HttpOnly cookies. An unauthenticated or unavailable session renders
+ * the signed-out header; the navbar never treats an error as a valid user.
  */
 export async function getNavbarSession(): Promise<NavbarSession> {
-  return { user: null }
+  const user = await getServerUser()
+
+  if (!user) {
+    return { user: null }
+  }
+
+  return {
+    user: {
+      name: user.name,
+      email: user.email,
+    },
+  }
 }

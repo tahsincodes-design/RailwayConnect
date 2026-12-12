@@ -177,11 +177,19 @@ railconnect/
 ├─ packages/
 │  └─ shared/               # Shared Zod schemas, DTO types, constants, pure domain helpers
 ├─ docs/                    # Project documentation and ADRs
-├─ .env.example             # Empty placeholders only
 ├─ .gitignore
 ├─ AGENTS.md
 └─ README.md                # Added when the scaffold exists
 ```
+
+Environment files live with the application that reads them:
+
+- `apps/api/.env` — local API configuration and secrets. Ignored by Git.
+- `apps/api/.env.example` — empty placeholders and comments only.
+- `apps/web/.env` — local public web configuration. Ignored by Git.
+- `apps/web/.env.example` — empty placeholders and comments only.
+
+Do not add a root `.env` or root `.env.example`; each app owns its own files.
 
 Guidelines:
 
@@ -860,7 +868,9 @@ gate record; this section only states the condition.
 
 - All configuration comes from environment variables. No hardcoded URLs,
   credentials, or environment-specific behavior.
-- `.env.example` contains empty placeholders and comments only.
+- Each application owns its environment files: `apps/api/.env` and
+  `apps/web/.env`. Do not add root-level environment files.
+- Each app's `.env.example` contains empty placeholders and comments only.
 - Real `.env` files are local and ignored by Git.
 - Validate the environment at startup with Zod and fail fast with a safe error
   that does not print secret values.
@@ -878,6 +888,8 @@ Provisional variable names (final names are confirmed during scaffolding):
 | `APP_NAME` | API, web | No |
 | `APP_BASE_URL` | API | No |
 | `WEB_ORIGIN` | API | No |
+| `NEXT_PUBLIC_AUTH_URL` | Web | No |
+| `NEXT_PUBLIC_API_URL` | Web | No |
 | `NEXT_PUBLIC_API_BASE_URL` | Web | No |
 | `API_PORT` | API | No |
 | `CORS_ALLOWED_ORIGINS` | API | No |
