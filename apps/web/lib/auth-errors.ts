@@ -26,3 +26,18 @@ export function describeSignInError(error: AuthError): string {
       return "Sign-in could not be completed. Please try again."
   }
 }
+
+/**
+ * Maps a failed sign-out to a message that states the truth: the session is
+ * still active unless the API confirmed revocation.
+ */
+export function describeSignOutError(error: AuthError): string {
+  switch (error.code) {
+    case "NETWORK_ERROR":
+      return "We could not reach the authentication service. Check your connection and try again."
+    case "DEPENDENCY_UNAVAILABLE":
+      return "Sign-out is temporarily unavailable. Your session is still active."
+    default:
+      return "Your session is still active. Please try again."
+  }
+}

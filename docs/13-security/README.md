@@ -96,6 +96,10 @@ then comparing. This avoids accidental leakage through timing or error messages.
 
 Full matrix: [`../03-user-roles-and-permissions.md`](../03-user-roles-and-permissions.md).
 
+The one-time bootstrap for the very first administrator is documented in
+[`admin-bootstrap.md`](admin-bootstrap.md). It is **not executed** and requires
+explicit owner authorization.
+
 ---
 
 ## 4. Input validation

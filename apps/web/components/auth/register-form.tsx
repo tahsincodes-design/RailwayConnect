@@ -34,6 +34,7 @@ import { PasswordField } from "@/components/auth/password-field"
 import { FieldGroup } from "@/components/ui/field"
 import { getSession, signUp, type AuthError } from "@/lib/auth-client"
 import { resolvePostSignInPath } from "@/lib/auth-redirects"
+import { useAuthSession } from "@/lib/auth-session-provider"
 import {
   getPasswordStrength,
   registerFormSchema,
@@ -76,6 +77,7 @@ type RegisterFormProps = {
 
 export function RegisterForm({ returnTo = null }: RegisterFormProps) {
   const router = useRouter()
+  const { acceptUser } = useAuthSession()
   const [formError, setFormError] = useState<string | null>(null)
 
   const {
@@ -165,6 +167,8 @@ export function RegisterForm({ returnTo = null }: RegisterFormProps) {
     const session = await getSession()
 
     if (session.status === "authenticated") {
+      acceptUser(session.user)
+
       toast.success("Account created", {
         description: `Welcome aboard, ${session.user.name}. Your passenger account is ready.`,
       })

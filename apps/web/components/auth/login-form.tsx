@@ -14,6 +14,7 @@ import { FieldGroup } from "@/components/ui/field"
 import { signIn } from "@/lib/auth-client"
 import { describeSignInError } from "@/lib/auth-errors"
 import { resolvePostSignInPath } from "@/lib/auth-redirects"
+import { useAuthSession } from "@/lib/auth-session-provider"
 import { loginSchema, type LoginValues } from "@/lib/auth-validation"
 
 type LoginFormProps = {
@@ -22,6 +23,7 @@ type LoginFormProps = {
 
 export function LoginForm({ returnTo }: LoginFormProps) {
   const router = useRouter()
+  const { acceptUser } = useAuthSession()
   const [formError, setFormError] = useState<string | null>(null)
 
   const {
@@ -73,6 +75,10 @@ export function LoginForm({ returnTo }: LoginFormProps) {
     // The role comes from the authenticated session response, never from the
     // form. A valid return path wins; otherwise use the role landing route.
     const destination = resolvePostSignInPath(result.data.role, returnTo)
+
+    // Update the header immediately; `router.refresh()` then reconciles the
+    // server snapshot with the newly issued session cookie.
+    acceptUser(result.data)
 
     toast.success("Signed in successfully")
     router.replace(destination)

@@ -1,20 +1,23 @@
 import type { UserRole } from "@/lib/auth-client"
+import {
+  canAccessPath,
+  isProtectedPath,
+  ROLE_HOME_PATHS,
+} from "@/lib/role-routes"
 
 /**
- * Approved role landing routes (docs/12-ui-ux/README.md §9).
- *
- * The dashboards are approved route names but they are not implemented yet.
- * Sending a freshly authenticated account to a 404 would be worse than a
- * deliberate fallback, so `resolvePostSignInPath` uses the public home page
- * until `ROLE_HOME_ROUTES_AVAILABLE` can be turned on.
+ * Approved role landing routes (docs/12-ui-ux/README.md §9) live in
+ * `lib/role-routes.ts` so the proxy, the server guard, and this helper all
+ * read one matrix. Re-exported here to keep existing imports stable.
  */
-export const ROLE_HOME_PATHS: Record<UserRole, string> = {
-  PASSENGER: "/dashboard",
-  OPERATOR: "/operator",
-  ADMIN: "/admin",
-}
+export { ROLE_HOME_PATHS }
 
-const ROLE_HOME_ROUTES_AVAILABLE = false
+/**
+ * The protected dashboards exist under `/dashboard`, `/operator`, and `/admin`,
+ * so post-sign-in lands on the role home. The login and register pages use the
+ * same resolver, so an authenticated visitor is redirected consistently.
+ */
+export const ROLE_HOME_ROUTES_AVAILABLE = true
 
 export const AUTH_FALLBACK_PATH = "/"
 
@@ -62,6 +65,13 @@ export function sanitizeReturnPath(
     return null
   }
 
+  if (
+    parsed.pathname === "/register" ||
+    parsed.pathname.startsWith("/register/")
+  ) {
+    return null
+  }
+
   if (parsed.pathname.startsWith("/api/")) {
     return null
   }
@@ -80,7 +90,13 @@ export function resolvePostSignInPath(
 ): string {
   const safeReturnPath = sanitizeReturnPath(returnTo)
 
-  if (safeReturnPath) {
+  // A return target is honoured for public pages and for protected pages the
+  // signed-in role may actually open. A passenger sent `?returnTo=/admin` lands
+  // on their own home instead of bouncing through a guard.
+  if (
+    safeReturnPath &&
+    (!isProtectedPath(safeReturnPath) || canAccessPath(role, safeReturnPath))
+  ) {
     return safeReturnPath
   }
 

@@ -4,18 +4,16 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { buttonVariants } from "@/components/ui/button"
 import { PRIMARY_NAV } from "@/components/layout/navbar/navigation"
 import { MobileNav } from "@/components/layout/navbar/mobile-nav"
+import { NavbarAccount } from "@/components/layout/navbar/navbar-account"
 import { RailConnectMark } from "@/components/layout/navbar/rail-connect-mark"
-import { UserMenu } from "@/components/layout/navbar/user-menu"
-import type { NavbarUser } from "@/lib/navbar-session"
 import { cn } from "@/lib/utils"
 
 const navLinkClasses =
   "group relative flex h-20 items-center px-3.5 text-sm font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
 
-export function SiteHeader({ user }: { user: NavbarUser | null }) {
+export function SiteHeader() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
 
@@ -87,34 +85,11 @@ export function SiteHeader({ user }: { user: NavbarUser | null }) {
 
         <div className="flex items-center justify-end gap-2">
           <div className="hidden items-center gap-1.5 lg:flex">
-            {user ? (
-              <UserMenu user={user} />
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className={cn(
-                    buttonVariants({ variant: "ghost" }),
-                    "h-11 rounded-lg px-4 text-sm font-medium text-ink hover:bg-secondary/70 hover:text-brand"
-                  )}
-                >
-                  Sign in
-                </Link>
-                <Link
-                  href="/register"
-                  className={cn(
-                    buttonVariants(),
-                    "h-11 rounded-lg px-5 text-sm font-medium"
-                  )}
-                >
-                  Create account
-                </Link>
-              </>
-            )}
+            <NavbarAccount />
           </div>
 
           <div className="lg:hidden">
-            <MobileNav user={user} />
+            <MobileNav />
           </div>
         </div>
       </div>

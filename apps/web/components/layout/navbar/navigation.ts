@@ -1,11 +1,17 @@
 import {
   House,
+  LayoutDashboard,
+  QrCode,
   Route,
   Search,
+  ShieldCheck,
   Ticket,
-  UserRound,
+  TrainFront,
   type LucideIcon,
 } from "lucide-react"
+
+import type { UserRole } from "@/lib/auth-client"
+import { ROLE_HOME_PATHS } from "@/lib/role-routes"
 
 export type NavItem = {
   label: string
@@ -52,22 +58,57 @@ export const PRIMARY_NAV: NavItem[] = [
   },
 ]
 
-export const ACCOUNT_NAV: AccountNavItem[] = [
+/** Human-readable role names. Never derived from a client value. */
+export const ROLE_LABELS: Record<UserRole, string> = {
+  PASSENGER: "Passenger",
+  OPERATOR: "Operator",
+  ADMIN: "Administrator",
+}
+
+/** Label for each role's own dashboard entry point. */
+const ROLE_HOME_LABELS: Record<UserRole, string> = {
+  PASSENGER: "Passenger dashboard",
+  OPERATOR: "Operator console",
+  ADMIN: "Admin console",
+}
+
+const ROLE_HOME_ICONS: Record<UserRole, LucideIcon> = {
+  PASSENGER: LayoutDashboard,
+  OPERATOR: TrainFront,
+  ADMIN: ShieldCheck,
+}
+
+/**
+ * The role home link. It is the only navigation entry every role receives and
+ * it always points at the role's own protected section (`lib/role-routes.ts`),
+ * never at another role's area.
+ */
+export function roleHomeNav(role: UserRole): AccountNavItem {
+  return {
+    label: ROLE_HOME_LABELS[role],
+    href: ROLE_HOME_PATHS[role],
+    icon: ROLE_HOME_ICONS[role],
+  }
+}
+
+/**
+ * Passenger-only account links. Bookings and tickets share the approved
+ * `/dashboard/bookings` destination until a dedicated tickets route exists; a
+ * profile link is omitted because no approved profile route exists yet.
+ */
+export const PASSENGER_ACCOUNT_NAV: readonly AccountNavItem[] = [
   {
-    label: "Dashboard",
-    href: "/dashboard",
-    icon: House,
-  },
-  {
-    // Tickets are listed with bookings until a dedicated tickets route is
-    // approved. This is an approved destination, not a new route.
-    label: "My Tickets",
+    label: "My bookings",
     href: "/dashboard/bookings",
     icon: Ticket,
   },
   {
-    label: "Profile",
-    href: "/dashboard/profile",
-    icon: UserRound,
+    label: "My tickets",
+    href: "/dashboard/bookings",
+    icon: QrCode,
   },
 ]
+
+export function accountNavForRole(role: UserRole): readonly AccountNavItem[] {
+  return role === "PASSENGER" ? PASSENGER_ACCOUNT_NAV : []
+}

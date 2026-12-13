@@ -9,6 +9,7 @@ import "./globals.css"
 import { SiteHeader } from "@/components/layout/navbar/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
+import { AuthSessionProvider } from "@/lib/auth-session-provider"
 import { getNavbarSession } from "@/lib/navbar-session"
 import { cn } from "@/lib/utils"
 
@@ -41,7 +42,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const { user } = await getNavbarSession()
+  const session = await getNavbarSession()
 
   return (
     <html
@@ -57,8 +58,10 @@ export default async function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <SiteHeader user={user} />
-          <main id="main-content">{children}</main>
+          <AuthSessionProvider initialSession={session}>
+            <SiteHeader />
+            <main id="main-content">{children}</main>
+          </AuthSessionProvider>
           <Toaster position="top-right" richColors closeButton />
         </ThemeProvider>
       </body>
