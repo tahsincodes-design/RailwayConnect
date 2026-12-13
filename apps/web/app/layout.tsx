@@ -8,6 +8,7 @@ import {
 import "./globals.css"
 import { SiteHeader } from "@/components/layout/navbar/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "@/components/ui/sonner"
 import { getNavbarSession } from "@/lib/navbar-session"
 import { cn } from "@/lib/utils"
 
@@ -58,6 +59,7 @@ export default async function RootLayout({
         <ThemeProvider>
           <SiteHeader user={user} />
           <main id="main-content">{children}</main>
+          <Toaster position="top-right" richColors closeButton />
         </ThemeProvider>
       </body>
     </html>
